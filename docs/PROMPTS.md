@@ -20,8 +20,8 @@ The **hero images** and **The Lab** don't need AI: they come from our own 3D mod
 | File | Prompt (after the style block) |
 |---|---|
 | `grid-atlas.jpg` | Close-up portrait of a Moroccan man in his 40s with a short groomed beard wearing thin round silver metal glasses, white linen shirt, slight smile, looking at camera. |
-| `grid-mira.jpg` | Close-up portrait of a Moroccan woman in her 30s wearing thick tortoiseshell cat-eye glasses, hair tied back, beige knit sweater, looking slightly off-camera. |
-| `grid-oslo.jpg` | Close-up portrait of a young man in his 20s with dark curly hair wearing bold rectangular sage-green acetate glasses, cream turtleneck, relaxed expression. |
+| `grid-midnight.jpg` | Close-up portrait of a Moroccan woman in her 30s wearing angular silver metal sunglasses with blue-tinted lenses and small side shields, hair tied back, beige knit sweater, looking slightly off-camera. |
+| `grid-agdal.jpg` | Close-up portrait of a young man in his 20s with dark curly hair wearing browline glasses (tortoiseshell acetate brows on a thin gold metal rim), cream turtleneck, relaxed expression. |
 | `grid-aviator.jpg` | Close-up portrait of a woman in her 60s with short silver hair wearing thin gold aviator optical glasses with clear lenses, camel wool coat, warm smile. |
 | `grid-square.jpg` | Close-up portrait of a young woman in her 20s wearing a soft beige hijab and square black acetate glasses, cream blouse, confident look at camera. |
 | `grid-clear.jpg` | Close-up portrait of a man in his late 20s with a light stubble wearing transparent crystal round acetate glasses, plain white t-shirt, looking off to the side. |
@@ -37,7 +37,7 @@ The **hero images** and **The Lab** don't need AI: they come from our own 3D mod
 | File | Prompt |
 |---|---|
 | `step-1-quiz.jpg` | Close-up of a hand holding a smartphone on a cream table, a cup of mint tea and a pair of glasses beside it, top-down angle, screen blank. |
-| `step-2-frame.jpg` | Three pairs of glasses (round silver metal, tortoise cat-eye, sage-green rectangle) laid on a linen cloth next to a small tray of loose lens samples, top-down still life. |
+| `step-2-frame.jpg` | Three pairs of glasses (round silver metal, angular metal sunglasses with blue lenses, tortoiseshell browline) laid on a linen cloth next to a small tray of loose lens samples, top-down still life. |
 | `step-3-lab.jpg` | Close-up of an optician's hands in a clean optical lab placing a lens into a frame with fine tools, soft focus lab equipment behind, no faces. |
 | `step-4-ships.jpg` | A cream cardboard box opened to show a sage-green glasses case and a cleaning cloth inside, on a light wooden table, soft shadow. |
 
@@ -57,9 +57,9 @@ Add this to the style block for videos: *Smooth slow camera movement, natural mo
 | File | Prompt |
 |---|---|
 | `reel-1.mp4` | A young woman at a sunny café terrace in Rabat puts on round tortoiseshell glasses, looks up and smiles at the camera. Slow push-in. |
-| `reel-2.mp4` | A man at a wooden desk with a laptop adjusts his sage-green rectangular glasses and leans back, relaxed. Slow orbit to the side. |
+| `reel-2.mp4` | A man at a wooden desk with a laptop adjusts his tortoiseshell browline glasses and leans back, relaxed. Slow orbit to the side. |
 | `reel-3.mp4` | Three friends in a bright optical shop try on glasses in front of a mirror and laugh together. Handheld, gentle movement. |
-| `reel-4.mp4` | Close-up of a woman by the sea at golden hour wearing cat-eye sunglasses, turning her head slowly toward the camera, wind in her hair. |
+| `reel-4.mp4` | Close-up of a woman by the sea at golden hour wearing angular gold metal sunglasses with amber lenses, turning her head slowly toward the camera, wind in her hair. |
 | `reel-5.mp4` | An optician gently fits a pair of thin metal glasses onto a smiling older man's face in a calm minimalist shop. Slow push-in. |
 
 ## F. Call-to-action band (horizontal 16:9, ~2400×1350)
@@ -78,7 +78,7 @@ Add this to the style block for videos: *Smooth slow camera movement, natural mo
 
 | File | Prompt |
 |---|---|
-| `footer-stand.jpg` | Three pairs of glasses (round silver metal, tortoise cat-eye, sage-green rectangle) displayed on a white curved stepped stand, studio product shot, sage background, soft shadow. |
+| `footer-stand.jpg` | Three pairs of glasses (round silver metal, angular metal sunglasses with blue lenses, tortoiseshell browline) displayed on a white curved stepped stand, studio product shot, sage background, soft shadow. |
 
 ---
 

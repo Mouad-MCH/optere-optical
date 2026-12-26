@@ -1,0 +1,62 @@
+.main {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: var(--gutter);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.kicker {
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.title {
+  font-size: var(--step-4);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+.swatches {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--step--1);
+}
+
+.swatches li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.chip {
+  width: 4.5rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.cta {
+  justify-self: start;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 600;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+}

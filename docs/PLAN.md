@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Step 1 (setup) is done.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup) and 2 (3D glasses + hero images) are done.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -33,25 +33,26 @@ Every decision below came from the grilling session (Q1–Q27).
 
 ## 4. The 3D glasses (Q11, Q16, Q18, Q19)
 
-- **Built in code** from simple shapes. Every part is a separate piece: front, 2 lenses, 2 arms, hinges + screws, 2 nose pads.
+- **Built in code.** Every part is a separate piece that can move on its own (frame or brows, lenses, arms, hinges and screws, nose pads, plus side shields, springs and tips on Midnight, and rims and rivets on Agdal). Each frame lists its own parts in `src/components/glasses/models/`.
 - **3 frames × 3 colours:**
 
 | Name | Shape | Colours |
 |---|---|---|
 | Atlas | Round, thin metal | Silver, gold, black |
-| Mira | Cat-eye, thick acetate | Tortoise, black, clear pink |
-| Oslo | Rectangle, bold acetate | Sage green, black, honey |
+| Midnight | Metal sunglasses with side shields, spring hinges, knurled screws (ported from the "Midnight sunglasses" file the user supplied) | Steel + ocean lens, gold + amber lens, black + smoke lens |
+| Agdal | Browline: acetate brows on a thin metal rim, rivets, metal bridge | Tortoise + gold, black + silver, olive + gunmetal |
 
 - **Hero images are still shots of the same 3D model** (9 transparent WebP images, ~40–60 KB each), so the hero needs no WebGL (Q20).
 - Weak phones and devices without WebGL get a still image instead of the 3D.
+- Midnight and Agdal are built from smooth distance-field shapes in a Web Worker: about 1–2 s on a laptop (headless test), checked in a production build (the worker starts, no main-thread fallback). The Lab starts building its frame about 1 screen early. If phones turn out slow, bake the shapes into small files instead.
 
 ## 5. Pages and sections
 
 ### `/` (home)
 0. **Loader:** an eye chart that comes into focus, with a 000→100 counter, then an iris reveal. ≤ 1.5 s, shown only on the first visit, skipped with reduced motion (Q21).
 1. **Hero:** one frame in the centre, a huge blurred name behind it, prev/next arrows, colour dots, and a "Book a fitting" bar (Q4 a).
-2. **The Lab:** a pinned section where the 5 parts come apart as you scroll, with labels appearing one by one, then a slow turn and the glasses closing back up (Q16).
-3. **Frames grid:** 6 cards (Atlas, Mira, Oslo + Aviator, Square, Clear Round) that rise in one after another. On hover, the photo zooms and the colour dots appear. No hover video, to stay light.
+2. **The Lab:** a pinned section where the frame’s parts come apart as you scroll (they differ per frame: e.g. Midnight has side shields, spring hinges, screws and tips; Agdal has brows, rims, rivets and screws), with labels appearing one by one, then a slow turn and the glasses closing back up (Q16).
+3. **Frames grid:** 6 cards (Atlas, Midnight, Agdal + Aviator, Square, Clear Round) that rise in one after another. On hover, the photo zooms and the colour dots appear. No hover video, to stay light.
 4. **Try-on teaser:** glasses drop onto a face, with a button to `/try-on`.
 5. **4 steps:** a line draws itself from Quiz to Frame + lens, The lab, Ships in 48 h.
 6. **Reviews:** sliding cards with stars that fill in.

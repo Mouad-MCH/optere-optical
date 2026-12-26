@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup) and 2 (3D glasses + hero images) are done.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images) and 3 (loader + hero) are done.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is

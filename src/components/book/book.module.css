@@ -205,7 +205,9 @@
   margin-top: 0.5rem;
 }
 
-.media > * {
+/* the shop photo is an <img> inside <picture> (display: contents), so it is styled directly */
+.media > *,
+.media > picture > img {
   width: 100%;
   height: 100%;
   aspect-ratio: 4 / 5;

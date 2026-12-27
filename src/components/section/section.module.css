@@ -1,0 +1,41 @@
+/* Shared by every section below The Lab: padding, heading block, the dark variant. */
+.section {
+  position: relative;
+  padding: calc(var(--gutter) * 3) var(--gutter);
+}
+
+.dark {
+  background: var(--forest);
+  color: var(--cream);
+  --kicker: var(--lime);
+  --soft: rgb(236 231 223 / 0.72);
+}
+
+.head {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-bottom: calc(var(--gutter) * 1.5);
+}
+
+.kicker {
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kicker, var(--ink-soft));
+}
+
+.title {
+  font-family: var(--font-accent);
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  max-width: 30rem;
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--soft, var(--ink-soft));
+}

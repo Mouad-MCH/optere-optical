@@ -26,17 +26,19 @@ The **hero images** and **The Lab** don't need AI: they come from our own 3D mod
 | `grid-square.jpg` | Close-up portrait of a young woman in her 20s wearing a soft beige hijab and square black acetate glasses, cream blouse, confident look at camera. |
 | `grid-clear.jpg` | Close-up portrait of a man in his late 20s with a light stubble wearing transparent crystal round acetate glasses, plain white t-shirt, looking off to the side. |
 
-## B. Try-on teaser (horizontal 16:9, ~2400×1350)
+## B. Try-on teaser (vertical 3:4, ~1500×2000)
+
+The 3D glasses drop onto this face on the page, so the person must **not** wear glasses and must look straight into the camera. After generating, update `tryon.face` in `src/content/site.ts` (eye midpoint, width, tilt).
 
 | File | Prompt |
 |---|---|
-| `tryon-teaser.jpg` | A young Moroccan woman holding a smartphone at arm's length, looking at the screen as if checking her reflection, wearing round tortoiseshell glasses, sitting in a bright minimalist room, phone screen not visible. |
+| `tryon-face.jpg` | Head-and-shoulders portrait of a young Moroccan woman looking straight into the camera as if into her phone's front camera, head level and facing forward, both eyes fully visible, no glasses, soft smile, hair falling past her shoulders, plain light grey-beige wall behind. |
 
 ## C. 4 steps (square 1:1, ~1200×1200, shown in circles)
 
 | File | Prompt |
 |---|---|
-| `step-1-quiz.jpg` | Close-up of a hand holding a smartphone on a cream table, a cup of mint tea and a pair of glasses beside it, top-down angle, screen blank. |
+| `step-1-eyetest.jpg` | A calm eye test in a bright optician's room: a woman looks into a phoropter while an optician adjusts it, seen from the side, soft daylight, no text on the walls. |
 | `step-2-frame.jpg` | Three pairs of glasses (round silver metal, angular metal sunglasses with blue lenses, tortoiseshell browline) laid on a linen cloth next to a small tray of loose lens samples, top-down still life. |
 | `step-3-lab.jpg` | Close-up of an optician's hands in a clean optical lab placing a lens into a frame with fine tools, soft focus lab equipment behind, no faces. |
 | `step-4-ships.jpg` | A cream cardboard box opened to show a sage-green glasses case and a cleaning cloth inside, on a light wooden table, soft shadow. |
@@ -62,7 +64,9 @@ Add this to the style block for videos: *Smooth slow camera movement, natural mo
 | `reel-4.mp4` | Close-up of a woman by the sea at golden hour wearing angular gold metal sunglasses with amber lenses, turning her head slowly toward the camera, wind in her hair. |
 | `reel-5.mp4` | An optician gently fits a pair of thin metal glasses onto a smiling older man's face in a calm minimalist shop. Slow push-in. |
 
-## F. Call-to-action band (horizontal 16:9, ~2400×1350)
+## F. Book section opening photo (horizontal 16:9, ~2400×1350)
+
+Shown at the top of the Book / visit section (it used to be a separate call-to-action band).
 
 | File | Prompt |
 |---|---|
@@ -74,12 +78,10 @@ Add this to the style block for videos: *Smooth slow camera movement, natural mo
 |---|---|
 | `shop-interior.jpg` | Interior of a small minimalist optical shop, light oak wall shelves with glasses neatly displayed, a round mirror, a cream counter, large window with soft daylight, plants, calm and premium, no people, no signage. |
 
-## H. Footer stand (square 1:1, ~1600×1600, cut out on transparent background after)
+## H. Footer stand: not needed
 
-| File | Prompt |
-|---|---|
-| `footer-stand.jpg` | Three pairs of glasses (round silver metal, angular metal sunglasses with blue lenses, tortoiseshell browline) displayed on a white curved stepped stand, studio product shot, sage background, soft shadow. |
+The footer stand is drawn in CSS and holds our own 3D cut-outs, so it needs no AI image.
 
 ---
 
-**Total: 23** (18 images + 5 video reels).
+**Total: 22** (17 images + 5 video reels).

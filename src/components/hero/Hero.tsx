@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { frameIds, frames } from "@/components/glasses/frames";
 import { site } from "@/content/site";
 import { onIntroDone } from "@/lib/intro";
-import { setSelection } from "@/lib/selection";
+import { setSelection, useSelection, type Selection } from "@/lib/selection";
 import styles from "./hero.module.css";
 
 gsap.registerPlugin(useGSAP, SplitText);
@@ -121,6 +121,15 @@ export function Hero() {
   };
 
   const step = (d: number) => change((fi + d + frameIds.length) % frameIds.length, 0, d);
+
+  // A frame picked further down the page (a card in the frames grid) shows up here too
+  const picked = useSelection();
+  const follow = useEffectEvent((s: Selection) => {
+    const nf = frameIds.indexOf(s.frame);
+    const nc = Math.max(0, frames[s.frame].colours.findIndex((c) => c.id === s.colour));
+    if (nf !== fi || nc !== ci) change(nf, nc, nf === fi ? 0 : nf > fi ? 1 : -1);
+  });
+  useEffect(() => follow(picked), [picked]);
 
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-title" onKeyDown={(e) => {

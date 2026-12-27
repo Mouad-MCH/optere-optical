@@ -33,6 +33,62 @@ export const site = {
   loader: {
     label: "Loading OPTÈRE",
   },
+  /**
+   * Section headings: `accent` is set in the italic serif. Photos in /placeholder are free
+   * Pexels stand-ins until the AI images of step 6 (docs/PROMPTS.md).
+   */
+  grid: {
+    kicker: "The frames",
+    title: { before: "Six frames, ", accent: "fitted", after: " in Agdal" },
+    intro: "Three you can take apart above, three more waiting in the shop.",
+    show: "Show it above",
+    inStore: "In store",
+    tryInStore: "Try it in the shop",
+    cards: [
+      { id: "atlas", name: "Atlas", shape: "Round, thin metal", photo: "/placeholder/grid-atlas.webp", alt: "A bearded man wearing thin round metal glasses" },
+      { id: "midnight", name: "Midnight", shape: "Metal sunglasses", photo: "/placeholder/grid-midnight.webp", alt: "A smiling woman wearing metal sunglasses" },
+      { id: "agdal", name: "Agdal", shape: "Browline", photo: "/placeholder/grid-agdal.webp", alt: "A man in a dark jacket wearing glasses, looking aside" },
+      {
+        id: "aviator",
+        name: "Aviator",
+        shape: "Thin metal, teardrop",
+        price: "1 490 MAD",
+        colours: [{ name: "Gold", swatch: "#d6b46a" }, { name: "Silver", swatch: "#c8ccd2" }],
+        photo: "/placeholder/grid-aviator.webp",
+        alt: "An older woman smiling in thin metal glasses",
+      },
+      {
+        id: "square",
+        name: "Square",
+        shape: "Bold acetate",
+        price: "1 190 MAD",
+        colours: [{ name: "Black", swatch: "#161616" }, { name: "Tortoise", swatch: "#6b3a1a" }],
+        photo: "/placeholder/grid-square.webp",
+        alt: "A smiling woman in a headscarf wearing bold square glasses",
+      },
+      {
+        id: "clear",
+        name: "Clear Round",
+        shape: "Crystal acetate",
+        price: "1 090 MAD",
+        colours: [{ name: "Crystal", swatch: "#e9eef0" }, { name: "Smoke", swatch: "#6c6f73" }],
+        photo: "/placeholder/grid-clear.webp",
+        alt: "A young man wearing clear round glasses",
+      },
+    ],
+  },
+  tryon: {
+    kicker: "Virtual try-on",
+    title: { before: "See them on ", accent: "your face", after: "" },
+    text: "Open your camera and every frame sits on your face, live. Switch colours, take a photo, keep it.",
+    privacy: "It all runs on your phone. No photo ever leaves it.",
+    cta: "Coming soon",
+    /**
+     * Where the glasses land on the photo, in % of the photo: the midpoint between the
+     * pupils, the frame's width, and the head's tilt in degrees. Update when the photo changes.
+     */
+    face: { photo: "/placeholder/tryon-face.webp", alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
+  },
   lab: {
     kicker: "The Lab",
     title: "Built to come apart",

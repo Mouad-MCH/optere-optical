@@ -1,0 +1,62 @@
+.loader {
+  --r: 0vmax;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--forest);
+  /* the iris: everything inside radius --r becomes see-through */
+  mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+
+.chart {
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  font-family: var(--font-accent);
+  line-height: 1;
+  will-change: filter, transform;
+  /* start out of focus in CSS so the first paint is already blurred (JS takes over after hydration) */
+  filter: blur(12px);
+  transform: scale(1.06);
+}
+
+.line {
+  /* each line is smaller than the one above, like a real eye chart */
+  font-size: calc(clamp(4.5rem, 3rem + 7vw, 8rem) * pow(0.62, var(--i)));
+  letter-spacing: 0.18em;
+  margin-right: -0.18em;
+}
+
+.brand,
+.count {
+  position: absolute;
+  bottom: var(--gutter);
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+}
+
+.brand {
+  left: var(--gutter);
+  font-weight: 600;
+}
+
+.count {
+  right: var(--gutter);
+  font-variant-numeric: tabular-nums;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--forest);
+  pointer-events: none;
+  opacity: 0; /* shown once the iris starts, or it would be a dot at radius 0 */
+}

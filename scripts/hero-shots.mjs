@@ -1,4 +1,5 @@
 // Renders the 9 hero images (3 frames × 3 colours) from /studio as transparent WebP files.
+// `npm run shots -- lab` renders the same 9 with all parts apart, for The Lab's still version.
 //
 // Usage: start the site first (`npm run dev`), then in a second terminal: `npm run shots`
 // Options (env): BASE_URL (default http://localhost:3000), BROWSER_PATH (Edge/Chrome exe),
@@ -10,7 +11,8 @@ import path from "node:path";
 import puppeteer from "puppeteer-core";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
-const OUT_DIR = path.resolve("public/hero");
+const LAB = process.argv[2] === "lab";
+const OUT_DIR = path.resolve(LAB ? "public/lab" : "public/hero");
 const WIDTH = 1600;
 const HEIGHT = 1000;
 const QUALITY = 0.85;
@@ -59,7 +61,7 @@ try {
   page.on("pageerror", (e) => console.error("  page error:", e.message));
 
   for (const id of list) {
-    await page.goto(`${BASE_URL}/studio?shot=${id}`, { waitUntil: "networkidle0" });
+    await page.goto(`${BASE_URL}/studio?shot=${id}${LAB ? "&explode=1" : ""}`, { waitUntil: "networkidle0" });
     await page.waitForFunction(() => window.__shotReady === true, { timeout: 180_000 });
     const dataUrl = await page.evaluate((q) => window.__capture(q), QUALITY);
     const buf = Buffer.from(dataUrl.split(",")[1], "base64");

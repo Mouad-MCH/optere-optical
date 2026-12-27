@@ -50,11 +50,13 @@ export function buildAgdal(step = 0.028): Model {
   const b = new ModelBuilder();
 
   // ---------- acetate brows ----------
-  const brow = b.part("Brows", [0, 2.0, 1.0]);
+  const brow = b.anchor(b.part("Brows", [0, 2.0, 1.0]), CX + 0.8, 1.9, BROW_HALF - WRAP * (CX + 0.8) ** 2);
   b.put(brow, planarUV(mesh(browSdf, [-6.15, -0.5, -1.5], [6.15, 2.45, 0.4], step), "xy"), "frame");
 
   // rivets on the brow fronts, two each side
   const rivets = b.part("Rivets", [0, 0, 1.1], brow);
+  const rx = CX + 1.55;
+  b.anchor(rivets, rx, browMid(rx), BROW_HALF - WRAP * rx * rx);
   for (const s of [1, -1]) {
     for (const lx of [1.55, 2.15]) {
       const x = CX + lx, y = browMid(x), z = BROW_HALF - WRAP * x * x;
@@ -63,7 +65,7 @@ export function buildAgdal(step = 0.028): Model {
   }
 
   // ---------- metal rims + bridge ----------
-  const rims = b.part("Rims + bridge", [0, 0.4, 1.6]);
+  const rims = b.anchor(b.part("Rims + bridge", [0, 0.4, 1.6]), CX + 0.3, -1.8, -WRAP * CX * CX);
   const ring = radial(LENS, 0.05);
   /** world x of the rim wire on the nose side, at height y */
   const innerX = (y: number) => {
@@ -87,12 +89,12 @@ export function buildAgdal(step = 0.028): Model {
 
   // ---------- lenses ----------
   for (const s of [1, -1]) {
-    const gl = b.part("Lenses", [s * 0.45, 0.6, 3.9]);
+    const gl = b.anchor(b.part("Lenses", [s * 0.45, 0.6, 3.9]), s * (CX + 0.5), -0.4, -WRAP * CX * CX);
     b.put(gl, lensGeo(LENS, s, CX, WRAP, 0.1), "lens");
   }
 
   // ---------- nose pads on wire arms coming off the rims ----------
-  const gp = b.part("Nose pads", [0, -1.1, 0.4]);
+  const gp = b.anchor(b.part("Nose pads", [0, -1.1, 0.4]), 0.72, -0.5, -0.62);
   for (const s of [1, -1]) {
     const x0 = innerX(-0.1); // the wire starts on the rim
     b.put(gp, sweep([V(s * x0, -0.1, -WRAP * x0 * x0), V(s * 0.68, -0.15, -0.45), V(s * 0.64, -0.36, -0.72), V(s * 0.76, -0.46, -0.66)], () => [0.03, 0.03], { n: 2, ring: 12, seg: 40, round: 0.03 }), "accent");
@@ -102,13 +104,14 @@ export function buildAgdal(step = 0.028): Model {
   // ---------- acetate arms with a metal hinge ----------
   const HZ = -0.42 - WRAP * HX * HX - 0.5; // back face of the hinge block
   for (const s of [1, -1]) {
-    const A = b.at(b.part("Arms", [s * 1.6, 1, -2.4]), s * HX, HY, HZ);
+    const A = b.fold(b.at(b.part("Arms", [s * 1.6, 1, -2.4]), s * HX, HY, HZ), s as 1 | -1);
+    b.anchor(A, 0, 0, -6);
     const p = [V(0, 0, 0), V(0, 0, -4), V(0, -0.02, -7.0), V(-s * 0.05, -0.38, -9.2), V(-s * 0.16, -1.45, -10.8), V(-s * 0.3, -2.98, -12.1)];
     b.put(A, planarUV(sweep(p, (t) => [0.15 - 0.05 * t, 0.25 - 0.13 * t], { n: 4, seg: 120, ring: 40, round: 0.1 }), "zy"), "arm");
     // hinge barrel and a metal plate on the outside of the arm
     b.put(A, new THREE.CylinderGeometry(0.1, 0.1, 0.46, 32), "steel", [0, 0, 0.06]);
     b.put(A, new THREE.BoxGeometry(0.03, 0.16, 0.9), "accent", [s * 0.15, 0, -0.7]);
-    const sc = b.part("Screws", [0, 1.1, 0], A);
+    const sc = b.anchor(b.part("Screws", [0, 1.1, 0], A), 0, 0.31, 0.06);
     b.put(sc, knurl(0.15, 0.16), "steel", [0, 0.31, 0.06]);
     b.put(sc, new THREE.CylinderGeometry(0.045, 0.045, 0.5, 16), "steel", [0, 0.06, 0.06]);
   }

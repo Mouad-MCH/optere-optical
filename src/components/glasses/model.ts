@@ -19,6 +19,10 @@ export interface ModelPart {
   home: V3;
   /** where it moves when fully apart */
   offset: V3;
+  /** an arm that folds inwards at its hinge (= its home point): 1 = right side, -1 = left side */
+  fold?: 1 | -1;
+  /** the point The Lab draws its label line to, in the part's own coordinates */
+  anchor?: V3;
   meshes: ModelMesh[];
 }
 
@@ -42,6 +46,16 @@ export class ModelBuilder {
 
   at(id: number, x: number, y: number, z: number): number {
     this.parts[id].home = [x, y, z];
+    return id;
+  }
+
+  fold(id: number, side: 1 | -1): number {
+    this.parts[id].fold = side;
+    return id;
+  }
+
+  anchor(id: number, x: number, y: number, z: number): number {
+    this.parts[id].anchor = [x, y, z];
     return id;
   }
 

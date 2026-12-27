@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images) and 3 (loader + hero) are done.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -24,7 +24,7 @@ Every decision below came from the grilling session (Q1–Q27).
 ## 3. Speed rules (Q6)
 
 1. The first screen is **≤ 1.5 MB** and shows in **< 2.5 s (LCP)** on a 4G phone.
-2. Nothing heavy loads before the visitor scrolls near it. Three.js loads about 1 screen before The Lab.
+2. Nothing heavy loads before the visitor scrolls near it. Three.js loads on the first scroll (the hero is exactly one screen, so The Lab is always 1 screen away), never with the first screen.
 3. Videos use `muted loop playsinline preload="none"` with a poster image, play only while visible (IntersectionObserver), are 720p and ≤ 1.5 MB each, and come in two formats: AV1/WebM + an H.264 MP4 fallback.
 4. At most 1–2 videos play at once. In the reels carousel, only the centred one plays.
 5. With reduced motion or Save-Data on, visitors get still images instead of video and simple fades instead of animation.
@@ -42,9 +42,9 @@ Every decision below came from the grilling session (Q1–Q27).
 | Midnight | Metal sunglasses with side shields, spring hinges, knurled screws (ported from the "Midnight sunglasses" file the user supplied) | Steel + ocean lens, gold + amber lens, black + smoke lens |
 | Agdal | Browline: acetate brows on a thin metal rim, rivets, metal bridge | Tortoise + gold, black + silver, olive + gunmetal |
 
-- **Hero images are still shots of the same 3D model** (9 transparent WebP images, ~40–60 KB each), so the hero needs no WebGL (Q20).
+- **Hero images are still shots of the same 3D model** (9 transparent WebP images, ~40–60 KB each), so the hero needs no WebGL (Q20). `npm run shots -- lab` renders the same 9 taken apart (`public/lab/`), for The Lab's still version.
 - Weak phones and devices without WebGL get a still image instead of the 3D.
-- Midnight and Agdal are built from smooth distance-field shapes in a Web Worker: about 1–2 s on a laptop (headless test), checked in a production build (the worker starts, no main-thread fallback). The Lab starts building its frame about 1 screen early. If phones turn out slow, bake the shapes into small files instead.
+- Midnight and Agdal are built from smooth distance-field shapes in a Web Worker: about 1–2 s on a laptop (headless test), checked in a production build (the worker starts, no main-thread fallback). The Lab starts building its frame on the first scroll and shows the hero picture until it is ready (~1.4 s for Atlas in a production build). If phones turn out slow, bake the shapes into small files instead.
 
 ## 5. Pages and sections
 
@@ -52,6 +52,7 @@ Every decision below came from the grilling session (Q1–Q27).
 0. **Loader:** an eye chart that comes into focus, with a 000→100 counter, then an iris reveal. ≤ 1.5 s, shown only on the first visit, skipped with reduced motion (Q21).
 1. **Hero:** one frame in the centre, a huge blurred name behind it, prev/next arrows, colour dots, and a "Book a fitting" bar (Q4 a).
 2. **The Lab:** a pinned section where the frame’s parts come apart as you scroll (they differ per frame: e.g. Midnight has side shields, spring hinges, screws and tips; Agdal has brows, rims, rivets and screws), with labels appearing one by one, then a slow turn and the glasses closing back up (Q16).
+   - Decided in the step-4 grill: shows the frame and colour picked in the hero · about 3 screens of scroll, pinned (CSS sticky) · light cream-deep background `#E2DBCF` with deep olive labels and button `#2E3322` (changed from forest + lime after a colour comparison) · small "The Lab" + big "Built to come apart" · one label at a time (name + note of 8 words at most, text in `site.ts`) with a line to the part and a `03 / 07` counter · after the turn the arms fold, then a "See all frames" button (to `#frames`) · drag left/right turns it and it eases back on release (to be tested; change it if it feels wrong) · phones get the same 3D at DPR 1 · reduced motion, Save-Data, no WebGL or low memory get the still picture with a numbered list.
 3. **Frames grid:** 6 cards (Atlas, Midnight, Agdal + Aviator, Square, Clear Round) that rise in one after another. On hover, the photo zooms and the colour dots appear. No hover video, to stay light.
 4. **Try-on teaser:** glasses drop onto a face, with a button to `/try-on`.
 5. **4 steps:** a line draws itself from Quiz to Frame + lens, The lab, Ships in 48 h.

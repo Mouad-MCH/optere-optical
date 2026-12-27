@@ -36,6 +36,7 @@
 
 .field {
   display: grid;
+  align-content: start;
   gap: 0.35rem;
   font-size: var(--step--1);
   color: var(--ink-soft);
@@ -133,6 +134,110 @@
   background: #b9da55;
 }
 
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* the form and the "booked" panel swap inside this, so the scroll reveal keeps its element */
+.panel {
+  display: grid;
+}
+
+.error {
+  color: #a23d28;
+  font-size: var(--step--1);
+}
+
+.what .error {
+  width: 100%;
+}
+
+.field [aria-invalid="true"] {
+  border-color: #b5452f;
+}
+
+/* the bot trap: out of sight and out of the tab order, but still in the form */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- booked ---------- */
+.done {
+  justify-items: start;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.done h3 {
+  font-family: var(--font-accent);
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  outline: none;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.summary {
+  display: grid;
+  width: 100%;
+  margin: 0.4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary dd {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+}
+
+.actions a,
+.again {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.again {
+  margin-top: 0.4rem;
+  font-size: var(--step--1);
+}
+
+.concept {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
 .note {
   padding: 0.9rem 1rem;
   border-radius: 10px;
@@ -205,7 +310,9 @@
   margin-top: 0.5rem;
 }
 
-.media > * {
+/* the shop photo is an <img> inside <picture> (display: contents), so it is styled directly */
+.media > *,
+.media > picture > img {
   width: 100%;
   height: 100%;
   aspect-ratio: 4 / 5;

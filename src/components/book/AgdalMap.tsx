@@ -5,10 +5,11 @@ import styles from "./book.module.css";
  * Not to scale; the "Open in Google Maps" link next to it is the real one.
  */
 export function AgdalMap({ label }: { label: string }) {
-  // shop position on Avenue Fal Ould Oumeir
+  // shop position on Avenue Fal Ould Oumeir. The viewBox shows x 40–340: the box is about 1.1 : 1,
+  // and the drawing is wider (400), so the sides would be cut anyway.
   const shop = { x: 236, y: 136 };
   return (
-    <svg className={styles.mapSvg} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <svg className={styles.mapSvg} viewBox="40 0 300 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
       <rect width="400" height="260" fill="var(--cream-deep)" />
       {/* blocks */}
       <g fill="rgb(28 31 26 / 0.04)">
@@ -31,7 +32,8 @@ export function AgdalMap({ label }: { label: string }) {
         <path d="M-10 150 Q200 168 410 146" />
       </g>
       <g fontFamily="var(--font-body)" fontSize="9" fill="var(--ink-soft)" letterSpacing="0.06em">
-        <text x="300" y="88" transform="rotate(-23 300 88)">AV. FAL OULD OUMEIR</text>
+        {/* under the avenue, left of the crossings, where it has room */}
+        <text x="56" y="217" transform="rotate(-23 56 217)">AV. FAL OULD OUMEIR</text>
         <text x="96" y="70" transform="rotate(44 96 70)">AV. IBN SINA</text>
         <text x="78" y="148">AV. DE FRANCE</text>
       </g>

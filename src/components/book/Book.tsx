@@ -1,55 +1,131 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type Ref } from "react";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { bookVisit } from "@/app/actions/book";
 import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
+import {
+  addDays,
+  allSlots,
+  DAYS_AHEAD,
+  firstOpenDay,
+  isClosed,
+  phoneOk,
+  shopNow,
+  slotsFor,
+  toIcs,
+  validate,
+  whatsappHref,
+  type Booking,
+  type BookingError,
+  type BookState,
+} from "@/lib/booking";
 import { reveal } from "@/lib/reveal";
 import { AgdalMap } from "./AgdalMap";
 import styles from "./book.module.css";
 
 const b = site.book;
 const f = b.form;
-const { from, to, closedDay } = site.shop.open;
+const idle: BookState = { status: "idle" };
 
-/** every half hour from opening to the last slot before closing, e.g. 10:00 … 19:30 */
-const times = Array.from({ length: (to - from) * 2 }, (_, k) => {
-  const m = from * 60 + k * 30;
-  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-});
+/**
+ * The server action, plus what happens when the server can't be reached at all (phone offline,
+ * or a tab left open across a new deploy): the visitor keeps the WhatsApp way instead of an error page.
+ */
+async function send(prev: BookState, data: FormData): Promise<BookState> {
+  try {
+    return await bookVisit(prev, data);
+  } catch {
+    const field = (k: string) => data.get(k);
+    const { values } = validate({ name: field("name"), phone: field("phone"), what: field("what"), date: field("date"), time: field("time") }, new Date());
+    return { status: "failed", values };
+  }
+}
+
+/** "Monday 28 December" */
+const longDate = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 
 /**
  * Book / visit: the group photo, the booking form next to WhatsApp, then the address,
- * hours and a map. Sending the form for real comes in step 7; for now it hands the
- * details over to WhatsApp.
+ * hours and a map. The form is checked here, then again by the server action, which saves
+ * it to the Google Sheet; if that can't happen, the same details go to WhatsApp.
  */
 export function Book() {
   const root = useRef<HTMLElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
-  const [message, setMessage] = useState<string | null>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const [state, formAction, pending] = useActionState(send, idle);
+  const [time, setTime] = useState("");
+  const [open, setOpen] = useState(allSlots);
+  /** the result whose "booked" panel was closed with "Book another visit" (the same details
+   *  booked again give the same ref, so the result itself is compared, not the ref) */
+  const [closed, setClosed] = useState<BookState | null>(null);
+  const firstRun = useRef(true);
 
   useGSAP(() => void reveal(root.current!), { scope: root });
 
-  // no past days (set after load, so the server and the browser agree on the markup)
+  // first and last day you can pick, in the shop's time (set after load, so the server and the
+  // browser agree on the markup)
+  // (runs after every render: the form comes back after "Book another visit", and is gone while
+  // the "booked" panel shows)
   useEffect(() => {
-    const d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    dateRef.current!.min = d.toISOString().slice(0, 10);
-  }, []);
+    const input = dateRef.current;
+    if (!input) return;
+    const now = new Date();
+    input.min = firstOpenDay(now);
+    input.max = addDays(shopNow(now).date, DAYS_AHEAD);
+  });
 
-  const checkDay = (input: HTMLInputElement) => {
-    const day = input.valueAsDate?.getUTCDay();
-    input.setCustomValidity(day === closedDay ? f.closedSunday : "");
+  const done = state.status === "done" && state !== closed ? state.booking : null;
+
+  // the panel swap changes the page height: re-measure the scroll triggers (before scrolling, so the
+  // refresh can't stop the scroll), then bring the result into view
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+    ScrollTrigger.refresh();
+    if (!done) return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [done]);
+
+  const pickDay = (input: HTMLInputElement) => {
+    input.setCustomValidity(isClosed(input.value) ? f.errors.closed : "");
+    const slots = input.value ? slotsFor(input.value, new Date()) : allSlots;
+    setOpen(slots);
+    if (!slots.includes(time)) setTime("");
   };
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const text = `Hello OPTÈRE, I'd like to book: ${data.get("what")} on ${data.get("date")} at ${data.get("time")}. ${data.get("name")}, ${data.get("phone")}`;
-    setMessage(text);
+    startTransition(() => formAction(data));
   };
+
+  const again = () => {
+    setClosed(state);
+    setTime("");
+    setOpen(allSlots);
+  };
+
+  const errors: BookingError[] = state.status === "invalid" ? state.errors : [];
+  const error = (...keys: BookingError[]) => {
+    const k = keys.find((x) => errors.includes(x));
+    return k ? (
+      <small className={styles.error} id={`book-${k}-error`}>
+        {f.errors[k]}
+      </small>
+    ) : null;
+  };
+  const invalid = (...keys: BookingError[]) => keys.some((k) => errors.includes(k)) || undefined;
+  const problem = state.status === "unavailable" || state.status === "failed" || state.status === "limited" ? state : null;
 
   return (
     <section ref={root} id="book" className={`${section.section} ${styles.book}`} aria-labelledby="book-title">
@@ -60,57 +136,87 @@ export function Book() {
       </div>
 
       <div className={styles.grid}>
-        <form className={styles.form} onSubmit={submit} data-reveal="up">
-          <label className={styles.field}>
-            <span>{f.name}</span>
-            <input name="name" autoComplete="name" required />
-          </label>
-          <label className={styles.field}>
-            <span>{f.phone}</span>
-            <input name="phone" type="tel" autoComplete="tel" placeholder={f.phoneHint} pattern="[+0-9 ]{9,}" required />
-          </label>
-
-          <fieldset className={styles.what}>
-            <legend>{f.what}</legend>
-            {f.whatOptions.map((o, k) => (
-              <label key={o}>
-                <input type="radio" name="what" value={o} defaultChecked={k === 0} />
-                <span>{o}</span>
+        <div className={styles.panel} data-reveal="up" data-panel>
+          {done ? (
+            <Done booking={done} headingRef={doneRef} onAgain={again} />
+          ) : (
+            <form className={styles.form} onSubmit={submit} aria-busy={pending}>
+              <label className={styles.field}>
+                <span>{f.name}</span>
+                <input name="name" autoComplete="name" required minLength={2} maxLength={80} aria-invalid={invalid("name")} />
+                {error("name")}
               </label>
-            ))}
-          </fieldset>
+              <label className={styles.field}>
+                <span>{f.phone}</span>
+                <input
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder={f.phoneHint}
+                  maxLength={24}
+                  required
+                  aria-invalid={invalid("phone")}
+                  onChange={(e) => e.currentTarget.setCustomValidity(phoneOk(e.currentTarget.value) ? "" : f.errors.phone)}
+                />
+                {error("phone")}
+              </label>
 
-          <div className={styles.row}>
-            <label className={styles.field}>
-              <span>{f.date}</span>
-              <input ref={dateRef} name="date" type="date" required onChange={(e) => checkDay(e.currentTarget)} />
-            </label>
-            <label className={styles.field}>
-              <span>{f.time}</span>
-              <select name="time" required defaultValue="">
-                <option value="" disabled>
-                  --:--
-                </option>
-                {times.map((t) => (
-                  <option key={t}>{t}</option>
+              <fieldset className={styles.what}>
+                <legend>{f.what}</legend>
+                {f.whatOptions.map((o, k) => (
+                  <label key={o}>
+                    <input type="radio" name="what" value={o} defaultChecked={k === 0} />
+                    <span>{o}</span>
+                  </label>
                 ))}
-              </select>
-            </label>
-          </div>
+                {error("what")}
+              </fieldset>
 
-          <button type="submit" className={styles.submit}>
-            {f.submit}
-          </button>
+              <div className={styles.row}>
+                <label className={styles.field}>
+                  <span>{f.date}</span>
+                  <input ref={dateRef} name="date" type="date" required aria-invalid={invalid("date", "closed")} onChange={(e) => pickDay(e.currentTarget)} />
+                  {error("closed", "date")}
+                </label>
+                <label className={styles.field}>
+                  <span>{f.time}</span>
+                  <select name="time" required value={time} onChange={(e) => setTime(e.currentTarget.value)} aria-invalid={invalid("time", "past")}>
+                    <option value="" disabled>
+                      --:--
+                    </option>
+                    {allSlots.map((t) => (
+                      <option key={t} disabled={!open.includes(t)}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  {error("past", "time")}
+                </label>
+              </div>
 
-          {message && (
-            <p className={styles.note} role="status">
-              {f.notYet}{" "}
-              <a href={`${site.shop.whatsappLink}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
-                {f.sendOnWhatsapp} →
-              </a>
-            </p>
+              {/* only bots fill this in */}
+              <label className={styles.trap} aria-hidden>
+                Leave empty
+                <input name="optere_check" tabIndex={-1} autoComplete="off" defaultValue="" />
+              </label>
+
+              <button type="submit" className={styles.submit} disabled={pending}>
+                {pending ? f.sending : f.submit}
+              </button>
+              <small className={styles.concept}>{b.done.concept}</small>
+
+              {problem && (
+                <p className={styles.note} role="status">
+                  {f[problem.status]}{" "}
+                  <a href={whatsappHref(problem.values)} target="_blank" rel="noopener noreferrer">
+                    {f.sendOnWhatsapp} →
+                  </a>
+                </p>
+              )}
+            </form>
           )}
-        </form>
+        </div>
 
         <aside className={styles.side}>
           <div className={styles.chat} data-reveal="up">
@@ -140,6 +246,66 @@ export function Book() {
         </aside>
       </div>
     </section>
+  );
+}
+
+function Done({ booking, headingRef, onAgain }: { booking: Booking; headingRef: Ref<HTMLHeadingElement>; onAgain: () => void }) {
+  const d = b.done;
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([toIcs(booking)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `optere-${booking.ref}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  return (
+    <div className={`${styles.form} ${styles.done}`} role="status">
+      <span className={styles.tick} aria-hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+      <h3 ref={headingRef} tabIndex={-1}>
+        {d.title}
+      </h3>
+      <dl className={styles.summary}>
+        <div>
+          <dt>{f.what}</dt>
+          <dd>{booking.what}</dd>
+        </div>
+        <div>
+          <dt>{f.date}</dt>
+          <dd>
+            {longDate(booking.date)}, {booking.time}
+          </dd>
+        </div>
+        <div>
+          <dt>{f.name}</dt>
+          <dd>
+            {booking.name} · {booking.phone}
+          </dd>
+        </div>
+        <div>
+          <dt>{d.ref}</dt>
+          <dd>{booking.ref}</dd>
+        </div>
+      </dl>
+      <p>{d.text}</p>
+      <div className={styles.actions}>
+        <button type="button" className={styles.submit} onClick={download}>
+          {d.calendar}
+        </button>
+        <a href={whatsappHref({ ...booking, what: `${booking.what} (${booking.ref})` })} target="_blank" rel="noopener noreferrer">
+          {d.change} →
+        </a>
+      </div>
+      <button type="button" className={styles.again} onClick={onAgain}>
+        {d.another}
+      </button>
+    </div>
   );
 }
 

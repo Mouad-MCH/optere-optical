@@ -1,0 +1,110 @@
+.footer {
+  position: relative;
+  overflow: clip;
+  padding: calc(var(--gutter) * 3) var(--gutter) var(--gutter);
+  background: var(--forest);
+  color: var(--cream);
+  font-size: var(--step--1);
+  line-height: 1.7;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.cols ul {
+  list-style: none;
+}
+
+.cols a {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.cols a:hover {
+  border-color: currentColor;
+}
+
+/* ---------- the stand: 3 steps, the middle one tallest ---------- */
+.stand {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  width: min(100%, 46rem);
+  margin: calc(var(--gutter) * 2.5) auto 0;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+}
+
+.glasses {
+  width: 82%;
+  height: auto;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.35));
+}
+
+.block {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to bottom, #f4f1ec, #d9d3c8);
+  box-shadow: inset 0 -12px 18px -12px rgb(0 0 0 / 0.25);
+}
+
+.step[data-pos="0"] .block {
+  height: clamp(3rem, 7vw, 5rem);
+}
+
+.step[data-pos="1"] .block {
+  height: clamp(5rem, 11vw, 8rem);
+}
+
+.step[data-pos="2"] .block {
+  height: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+/* ---------- the big name ---------- */
+.logo {
+  margin-top: calc(var(--gutter) * 0.5 + 0.12em); /* room for the accent on the È */
+  font-size: clamp(4rem, 20.5vw, 22rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--gutter);
+  padding-top: 1rem;
+  border-top: 1px solid rgb(236 231 223 / 0.15);
+  opacity: 0.7;
+}
+
+@media (max-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cols nav {
+    grid-column: 1 / -1;
+  }
+}

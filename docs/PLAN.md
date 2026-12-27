@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Until step 7, the booking form hands its details to WhatsApp.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -28,7 +28,7 @@ Every decision below came from the grilling session (Q1–Q27).
 3. Videos use `muted loop playsinline preload="none"` with a poster image, play only while visible (IntersectionObserver), are 720p and ≤ 1.5 MB each, and come in two formats: AV1/WebM + an H.264 MP4 fallback.
 4. At most 1–2 videos play at once. In the reels carousel, only the centred one plays.
 5. With reduced motion or Save-Data on, visitors get still images instead of video and simple fades instead of animation.
-6. Videos are kept out of git: they live in `media/` (ignored by git) during development and in R2 in production.
+6. Videos are kept out of git: they live in `media/` (ignored by git) during development and in R2 in production. The placeholder reels are made by hand with ffmpeg into `public/media/reels/` (also ignored, AV1 WebM + H.264 MP4, 720×1280, 6 s, 0.2–0.6 MB each); their posters are in `public/placeholder/reels/` and are in git, so a fresh copy of the site shows posters until the videos are added.
 7. One script, `npm run media`, makes every size, format and poster.
 
 ## 4. The 3D glasses (Q11, Q16, Q18, Q19)
@@ -53,13 +53,16 @@ Every decision below came from the grilling session (Q1–Q27).
 1. **Hero:** one frame in the centre, a huge blurred name behind it, prev/next arrows, colour dots, and a "Book a fitting" bar (Q4 a).
 2. **The Lab:** a pinned section where the frame’s parts come apart as you scroll (they differ per frame: e.g. Midnight has side shields, spring hinges, screws and tips; Agdal has brows, rims, rivets and screws), with labels appearing one by one, then a slow turn and the glasses closing back up (Q16).
    - Decided in the step-4 grill: shows the frame and colour picked in the hero · about 3 screens of scroll, pinned (CSS sticky) · light cream-deep background `#E2DBCF` with deep olive labels and button `#2E3322` (changed from forest + lime after a colour comparison) · small "The Lab" + big "Built to come apart" · one label at a time (name + note of 8 words at most, text in `site.ts`) with a line to the part and a `03 / 07` counter · after the turn the arms fold, then a "See all frames" button (to `#frames`) · drag left/right turns it and it eases back on release (to be tested; change it if it feels wrong) · phones get the same 3D at DPR 1 · reduced motion, Save-Data, no WebGL or low memory get the still picture with a numbered list.
-3. **Frames grid:** 6 cards (Atlas, Midnight, Agdal + Aviator, Square, Clear Round) that rise in one after another. On hover, the photo zooms and the colour dots appear. No hover video, to stay light.
-4. **Try-on teaser:** glasses drop onto a face, with a button to `/try-on`.
-5. **4 steps:** a line draws itself from Quiz to Frame + lens, The lab, Ships in 48 h.
-6. **Reviews:** sliding cards with stars that fill in.
-7. **Video reels:** 5 vertical clips in a carousel. Only the centred one plays.
-8. **Book / visit:** a booking form (name, phone, date, time) next to a WhatsApp button, plus the address, opening hours and a static map image (Q15, Q24).
-9. **Footer:** a big OPTÈRE logo with letters rising, and the glasses on a stand rising up.
+3. **Frames grid** (`#frames`, cream): 6 cards (Atlas, Midnight, Agdal + Aviator, Square, Clear Round) that rise in one after another. On hover, the photo zooms and the colour dots appear. No hover video, to stay light.
+   - Decided in the step-5 grill: 3 per row on desktop, 2 on phones · each card is a portrait photo, name, price, shape and colour dots (on hover with a mouse, always on touch) · the 3 frames with a 3D model also show a straight-on cut-out of it (`public/front/`, `npm run shots -- front`) and clicking them switches the hero (and The Lab) to that frame and scrolls back up · the other 3 carry an "In store" badge and link to `#book` · placeholder prices: Aviator 1 490, Square 1 190, Clear Round 1 090 MAD.
+4. **Try-on teaser** (forest): a face inside a phone, a quick lime "scan" of face points, then the frame picked in the hero drops onto the eyes (front cut-out, placed by numbers in `site.ts`: eye midpoint, width, tilt). The button says "Coming soon" until `/try-on` exists (step 8), with a privacy line.
+5. **4 steps** (cream): a line draws itself (left to right on desktop, top to bottom on phones) from Eye test to Pick frame + lenses, Made in our lab, Ready in 48 h. Each step is a round photo, a number and a short line, shown when the line reaches it.
+6. **Video reels** (forest): 5 vertical clips in a carousel. Only the centred one plays; the others show their poster. Arrows + drag on desktop, swipe with snap on phones. Each clip has a "Wearing Agdal · Tortoise" tag that switches the hero.
+7. **Reviews** (cream deep): 4 cards sliding slowly (pause on hover), stars that fill in, "4.9 / 5 from our clients" with no review count and no Google logo. Moroccan names, text written by Claude and reviewed by the owner.
+8. **Book / visit** (cream, `#book` for the form and `#visit` for the address part): opens with the group photo (the old "CTA band"). A booking form (name, phone, what for: eye test / fitting / repair, date with no Sundays or past days, time every 30 min 10:00–19:30) next to a WhatsApp button, plus the address, opening hours and our own SVG map of Agdal with an "Open in Google Maps" link (Q15, Q24). Step 5 builds the look; sending, the success message and the final map are step 7.
+9. **Footer** (forest): a big OPTÈRE logo with letters rising, and the 3 frames (our 3D cut-outs) on a stepped CSS stand rising up. Address, hours, WhatsApp, menu links, Instagram, © 2026, and "A concept project. OPTÈRE is not a real shop."
+
+Order changed in the step-5 grill: Reels now come before Reviews, so two dark sections never touch and the reviews sit right above the booking form. Every section uses the same entrance (`src/lib/reveal.ts`): headings rise line by line, photos uncover from the bottom, cards rise one after another; reduced motion gets simple fades.
 
 ### `/try-on` (Q13, Q23)
 - The camera shows the same 3D glasses on the face. Visitors can switch frame and colour, take a photo and download it.
@@ -84,7 +87,7 @@ Every decision below came from the grilling session (Q1–Q27).
 2. Build the 3D glasses in code (3 frames × 3 colours) and render the 9 hero images
 3. Loader + hero
 4. The Lab
-5. Sections 3–9 with placeholders: free stock photos and videos from Pexels (free license, no credit needed), swapped out at step 6
+5. Sections 3–9 with placeholders: free stock photos and videos from Pexels (free license, no credit needed) in `public/placeholder/`, swapped out at step 6. Built in 3 batches with screenshots: frames + try-on · steps + reels + reviews · book + footer
 6. The `npm run media` script, then swap in the AI images and videos (see `PROMPTS.md`)
 7. Booking form + WhatsApp + map
 8. `/try-on`

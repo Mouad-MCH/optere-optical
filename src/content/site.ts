@@ -10,6 +10,11 @@ export const site = {
     address: "18 Avenue Fal Ould Oumeir, Agdal, Rabat",
     hours: "Mon–Sat 10:00–20:00",
     whatsapp: "+212 6XX XXX XXX",
+    /** placeholder number until the real one is known */
+    whatsappLink: "https://wa.me/212600000000",
+    mapsLink: "https://www.google.com/maps/search/?api=1&query=Avenue+Fal+Ould+Oumeir+Agdal+Rabat",
+    /** opening times for the booking form: Monday–Saturday, last slot 19:30 */
+    open: { from: 10, to: 20, closedDay: 0 },
   },
   nav: [
     { label: "Shop", href: "#frames" },
@@ -32,6 +37,142 @@ export const site = {
   } satisfies Record<FrameId, { price: string }>,
   loader: {
     label: "Loading OPTÈRE",
+  },
+  /**
+   * Section headings: `accent` is set in the italic serif. Photos in /placeholder are free
+   * Pexels stand-ins until the AI images of step 6 (docs/PROMPTS.md).
+   */
+  grid: {
+    kicker: "The frames",
+    title: { before: "Six frames, ", accent: "fitted", after: " in Agdal" },
+    intro: "Three you can take apart above, three more waiting in the shop.",
+    show: "Show it above",
+    inStore: "In store",
+    tryInStore: "Try it in the shop",
+    cards: [
+      { id: "atlas", name: "Atlas", shape: "Round, thin metal", photo: "/placeholder/grid-atlas.webp", alt: "A bearded man wearing thin round metal glasses" },
+      { id: "midnight", name: "Midnight", shape: "Metal sunglasses", photo: "/placeholder/grid-midnight.webp", alt: "A smiling woman wearing metal sunglasses" },
+      { id: "agdal", name: "Agdal", shape: "Browline", photo: "/placeholder/grid-agdal.webp", alt: "A man in a dark jacket wearing glasses, looking aside" },
+      {
+        id: "aviator",
+        name: "Aviator",
+        shape: "Thin metal, teardrop",
+        price: "1 490 MAD",
+        colours: [{ name: "Gold", swatch: "#d6b46a" }, { name: "Silver", swatch: "#c8ccd2" }],
+        photo: "/placeholder/grid-aviator.webp",
+        alt: "An older woman smiling in thin metal glasses",
+      },
+      {
+        id: "square",
+        name: "Square",
+        shape: "Bold acetate",
+        price: "1 190 MAD",
+        colours: [{ name: "Black", swatch: "#161616" }, { name: "Tortoise", swatch: "#6b3a1a" }],
+        photo: "/placeholder/grid-square.webp",
+        alt: "A smiling woman in a headscarf wearing bold square glasses",
+      },
+      {
+        id: "clear",
+        name: "Clear Round",
+        shape: "Crystal acetate",
+        price: "1 090 MAD",
+        colours: [{ name: "Crystal", swatch: "#e9eef0" }, { name: "Smoke", swatch: "#6c6f73" }],
+        photo: "/placeholder/grid-clear.webp",
+        alt: "A young man wearing clear round glasses",
+      },
+    ],
+  },
+  tryon: {
+    kicker: "Virtual try-on",
+    title: { before: "See them on ", accent: "your face", after: "" },
+    text: "Open your camera and every frame sits on your face, live. Switch colours, take a photo, keep it.",
+    privacy: "It all runs on your phone. No photo ever leaves it.",
+    cta: "Coming soon",
+    /**
+     * Where the glasses land on the photo, in % of the photo: the midpoint between the
+     * pupils, the frame's width, and the head's tilt in degrees. Update when the photo changes.
+     */
+    face: { photo: "/placeholder/tryon-face.webp", alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
+  },
+  steps: {
+    kicker: "How it works",
+    title: { before: "From eye test to ", accent: "ready", after: " in 48 hours" },
+    list: [
+      { title: "Eye test", text: "Twenty calm minutes with our optometrist, free with any frame.", photo: "/placeholder/steps/step-1.webp", alt: "An optometrist fitting a trial frame on a woman" },
+      { title: "Pick frame + lenses", text: "Try every frame on, then choose lenses that suit your day.", photo: "/placeholder/steps/step-2.webp", alt: "Hands choosing glasses from a wall of frames" },
+      { title: "Made in our lab", text: "Lenses cut, fitted and checked by hand, right here in Agdal.", photo: "/placeholder/steps/step-3.webp", alt: "Hands fixing a pair of glasses with fine tools" },
+      { title: "Ready in 48 h", text: "Pick them up and we adjust them to your face, free for life.", photo: "/placeholder/steps/step-4.webp", alt: "A pair of glasses resting on an open book" },
+    ],
+  },
+  reels: {
+    kicker: "Worn in Rabat",
+    title: { before: "Frames for ", accent: "every day", after: "" },
+    prev: "Previous clip",
+    next: "Next clip",
+    wearing: "Wearing",
+    /** videos live in /media/reels (not in git), posters in /placeholder/reels */
+    list: [
+      { id: "reel-1", frame: "atlas", colour: "black", alt: "A woman in round glasses looks into the camera" },
+      { id: "reel-2", frame: "agdal", colour: "black", alt: "A man adjusts his glasses" },
+      { id: "reel-3", frame: "atlas", colour: "gold", alt: "A woman in round gold glasses smiles" },
+      { id: "reel-4", frame: "midnight", colour: "gold", alt: "A woman lowers her sunglasses in the sun" },
+      { id: "reel-5", frame: "midnight", colour: "black", alt: "A woman in sunglasses on the beach" },
+    ] satisfies { id: string; frame: FrameId; colour: string; alt: string }[],
+  },
+  book: {
+    kicker: "Book a visit",
+    title: { before: "Book your ", accent: "eye test", after: "" },
+    intro: "Twenty minutes with our optometrist, then all the time you need to choose.",
+    photo: "/placeholder/book-group.webp",
+    photoAlt: "Five friends in glasses and sunglasses posing together",
+    form: {
+      name: "Your name",
+      phone: "Phone",
+      phoneHint: "+212 6…",
+      what: "What for",
+      whatOptions: ["Eye test", "Fitting", "Repair"],
+      date: "Day",
+      time: "Time",
+      closedSunday: "We're closed on Sundays. Please pick another day.",
+      submit: "Book my visit",
+      /** shown until the form is connected (step 7) */
+      notYet: "Online booking isn't connected yet. Send the same details on WhatsApp and we'll confirm within the hour.",
+      sendOnWhatsapp: "Send on WhatsApp",
+    },
+    whatsapp: {
+      title: "Rather chat?",
+      text: "Message us on WhatsApp, we answer during opening hours.",
+      cta: "WhatsApp us",
+    },
+    visit: {
+      title: "Visit the shop",
+      hoursLabel: "Open",
+      mapLink: "Open in Google Maps",
+      mapAlt: "A simple map of Agdal with the shop on Avenue Fal Ould Oumeir",
+      photo: "/placeholder/shop.webp",
+      photoAlt: "Glasses on glass shelves in the shop",
+    },
+  },
+  footer: {
+    instagram: "@optere.rabat",
+    menu: "Menu",
+    visit: "Visit",
+    contact: "Contact",
+    rights: "© 2026 OPTÈRE",
+    concept: "A concept project. OPTÈRE is not a real shop.",
+  },
+  reviews: {
+    kicker: "Reviews",
+    title: { before: "What our clients ", accent: "see", after: "" },
+    rating: "4.9 / 5",
+    ratingNote: "from our clients",
+    /** made-up reviews for this concept shop (see the footer note) */
+    list: [
+      { name: "Fatima Zahra B.", what: "Eye test · Atlas", stars: 5, photo: "/placeholder/reviews/review-1.webp", text: "Years of headaches with my old lenses. They found the problem in one test, and my glasses were ready two days later." },
+      { name: "Salma E.", what: "Repair", stars: 5, photo: "/placeholder/reviews/review-2.webp", text: "I came in for one lost screw and left with a frame so well adjusted I forget I'm wearing it." },
+      { name: "Youssef A.", what: "Midnight · Gold", stars: 4, photo: "/placeholder/reviews/review-3.webp", text: "My sunglasses survived a whole summer in Essaouira. The spring hinges are the real thing." },
+      { name: "Mehdi K.", what: "Eye test · Agdal", stars: 5, photo: "/placeholder/reviews/review-4.webp", text: "Test, frame and lenses sorted in one visit. Picked them up on Thursday, perfectly straight." },
+    ],
   },
   lab: {
     kicker: "The Lab",

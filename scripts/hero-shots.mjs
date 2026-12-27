@@ -1,5 +1,6 @@
 // Renders the 9 hero images (3 frames × 3 colours) from /studio as transparent WebP files.
 // `npm run shots -- lab` renders the same 9 with all parts apart, for The Lab's still version.
+// `npm run shots -- front` renders them straight on and trimmed to the frame, for the try-on teaser.
 //
 // Usage: start the site first (`npm run dev`), then in a second terminal: `npm run shots`
 // Options (env): BASE_URL (default http://localhost:3000), BROWSER_PATH (Edge/Chrome exe),
@@ -9,10 +10,12 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import sharp from "sharp";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 const LAB = process.argv[2] === "lab";
-const OUT_DIR = path.resolve(LAB ? "public/lab" : "public/hero");
+const FRONT = process.argv[2] === "front";
+const OUT_DIR = path.resolve(LAB ? "public/lab" : FRONT ? "public/front" : "public/hero");
 const WIDTH = 1600;
 const HEIGHT = 1000;
 const QUALITY = 0.85;
@@ -61,10 +64,12 @@ try {
   page.on("pageerror", (e) => console.error("  page error:", e.message));
 
   for (const id of list) {
-    await page.goto(`${BASE_URL}/studio?shot=${id}${LAB ? "&explode=1" : ""}`, { waitUntil: "networkidle0" });
+    await page.goto(`${BASE_URL}/studio?shot=${id}${LAB ? "&explode=1" : ""}${FRONT ? "&front=1" : ""}`, { waitUntil: "networkidle0" });
     await page.waitForFunction(() => window.__shotReady === true, { timeout: 180_000 });
     const dataUrl = await page.evaluate((q) => window.__capture(q), QUALITY);
-    const buf = Buffer.from(dataUrl.split(",")[1], "base64");
+    let buf = Buffer.from(dataUrl.split(",")[1], "base64");
+    // front shots are cut to the frame itself, so the page can line them up with a face
+    if (FRONT) buf = await sharp(buf).trim().resize({ width: 640 }).webp({ quality: 82 }).toBuffer();
     const file = path.join(OUT_DIR, `${id}.webp`);
     await writeFile(file, buf);
     const ms = await page.evaluate(() => window.__buildMs);

@@ -45,10 +45,10 @@ function ShotSignal({ ready, onSettled }: { ready: boolean; onSettled: () => voi
 }
 
 /** ?shot=atlas-silver renders a hero still; add &explode=1 for The Lab still (all parts apart) */
-function parseShot(): { frame: FrameId; colour: string; explode: number } | null {
+function parseShot(): { frame: FrameId; colour: string; explode: number; front: boolean } | null {
   const q = new URLSearchParams(window.location.search);
   const shot = allShots.find((s) => s.id === q.get("shot"));
-  return shot ? { ...shot, explode: Number(q.get("explode") ?? 0) } : null;
+  return shot ? { ...shot, explode: Number(q.get("explode") ?? 0), front: q.get("front") === "1" } : null;
 }
 
 export default function Studio() {
@@ -80,7 +80,7 @@ export default function Studio() {
       <Canvas
         className={styles.canvas}
         dpr={shot ? 2 : [1, 2]}
-        camera={{ position: shot ? [0, 0.3, 4] : [1.5, 0.75, 4.6], fov: shot ? 24 : 30 }}
+        camera={{ position: shot ? [0, shot.front ? 0 : 0.3, 4] : [1.5, 0.75, 4.6], fov: shot ? 24 : 30 }}
         gl={{ alpha: true, antialias: true, preserveDrawingBuffer: !!shot, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}
         shadows
       >
@@ -89,15 +89,15 @@ export default function Studio() {
         <directionalLight position={[3, 4, 6]} intensity={0.6} />
 
         {shot ? (
-          // still image: a gentle three-quarter view, centred on the whole pair (arms included)
+          // still image: a gentle three-quarter view (or straight on with ?front=1), centred on the whole pair
           <Center cacheKey={loading ? 0 : settled ? 2 : 1}>
-            <Glasses frame={frame} colour={colour} explode={shot.explode} instant quality="fine" rotation={[0.1, -0.42, 0]} onReady={onReady} />
+            <Glasses frame={frame} colour={colour} explode={shot.explode} instant quality="fine" rotation={shot.front ? [0, 0, 0] : [0.1, -0.42, 0]} onReady={onReady} />
           </Center>
         ) : (
           <Glasses frame={frame} colour={colour} explode={explode} position={[0, 0.05, 0.6]} onReady={onReady} />
         )}
 
-        <ContactShadows position={[0, -0.42, 0]} opacity={0.32} scale={5} blur={2.6} far={1.2} />
+        {!shot?.front && <ContactShadows position={[0, -0.42, 0]} opacity={0.32} scale={5} blur={2.6} far={1.2} />}
 
         {shot ? (
           <ShotSignal ready={!loading} onSettled={onSettled} />

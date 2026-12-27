@@ -1,0 +1,130 @@
+section.reels {
+  --card: clamp(13rem, 9rem + 14vw, 19rem);
+  padding-inline: 0;
+  overflow: clip;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--gutter);
+  padding-inline: var(--gutter);
+}
+
+.arrows {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: calc(var(--gutter) * 1.5);
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid rgb(236 231 223 / 0.3);
+  transition: background 0.25s, opacity 0.25s;
+}
+
+.arrows button:hover:not(:disabled) {
+  background: rgb(236 231 223 / 0.1);
+}
+
+.arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* the carousel: native scroll + snap, padded so the first and last clip can sit in the middle */
+.track {
+  list-style: none;
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 1rem calc(50% - var(--card) / 2) 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track[data-dragging] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.track[data-dragging] * {
+  pointer-events: none;
+}
+
+.clip {
+  flex: 0 0 var(--card);
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  align-content: start;
+  scroll-snap-align: center;
+}
+
+.frame {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #16261c;
+  scale: 0.88;
+  opacity: 0.45;
+  transition: scale 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+  cursor: pointer;
+}
+
+.clip[data-active="true"] .frame {
+  scale: 1;
+  opacity: 1;
+  cursor: auto;
+}
+
+.frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(236 231 223 / 0.25);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s, background 0.25s;
+}
+
+.tag b {
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.clip[data-active="true"] .tag {
+  opacity: 1;
+}
+
+.tag:hover {
+  background: rgb(236 231 223 / 0.1);
+}
+
+@media (max-width: 720px) {
+  .reels {
+    --card: 68vw;
+  }
+
+  .arrows {
+    display: none; /* swipe instead */
+  }
+}

@@ -1,0 +1,127 @@
+section.reviews {
+  background: var(--cream-deep);
+  padding-inline: 0;
+  overflow: clip;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0 var(--gutter);
+  padding-inline: var(--gutter);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: calc(var(--gutter) * 1.5);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.rating b {
+  color: var(--ink);
+  font-size: var(--step-0);
+}
+
+/* ---------- the loop ---------- */
+.viewport {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  list-style: none;
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  padding-block: 0.5rem;
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  animation: slide 48s linear infinite;
+}
+
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* the list is doubled: moving by half (plus half a gap) lands on the copy, so the loop is seamless */
+@keyframes slide {
+  to {
+    translate: calc(-50% - var(--gap) / 2) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .viewport {
+    overflow-x: auto;
+  }
+
+  .card[aria-hidden] {
+    display: none;
+  }
+}
+
+.card {
+  display: grid;
+  align-content: space-between;
+  gap: 1.1rem;
+  width: clamp(16rem, 12rem + 14vw, 23rem);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.quote {
+  font-family: var(--font-accent);
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--step--1);
+}
+
+.who img {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+}
+
+.who span {
+  display: grid;
+}
+
+.who small {
+  color: var(--ink-soft);
+}
+
+/* ---------- stars ---------- */
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: rgb(28 31 26 / 0.15);
+}
+
+.stars.big {
+  font-size: 1.25rem;
+}
+
+.on {
+  position: absolute;
+  inset: 0;
+  color: #c89a3c;
+  clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+}

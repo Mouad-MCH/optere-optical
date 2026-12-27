@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is in progress: frames grid and try-on teaser built.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is in progress: frames grid, try-on teaser, 4 steps, video reels and reviews built.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -28,7 +28,7 @@ Every decision below came from the grilling session (Q1–Q27).
 3. Videos use `muted loop playsinline preload="none"` with a poster image, play only while visible (IntersectionObserver), are 720p and ≤ 1.5 MB each, and come in two formats: AV1/WebM + an H.264 MP4 fallback.
 4. At most 1–2 videos play at once. In the reels carousel, only the centred one plays.
 5. With reduced motion or Save-Data on, visitors get still images instead of video and simple fades instead of animation.
-6. Videos are kept out of git: they live in `media/` (ignored by git) during development and in R2 in production.
+6. Videos are kept out of git: they live in `media/` (ignored by git) during development and in R2 in production. The placeholder reels are made by hand with ffmpeg into `public/media/reels/` (also ignored, AV1 WebM + H.264 MP4, 720×1280, 6 s, 0.2–0.6 MB each); their posters are in `public/placeholder/reels/` and are in git, so a fresh copy of the site shows posters until the videos are added.
 7. One script, `npm run media`, makes every size, format and poster.
 
 ## 4. The 3D glasses (Q11, Q16, Q18, Q19)

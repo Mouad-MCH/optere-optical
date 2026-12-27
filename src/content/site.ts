@@ -89,6 +89,44 @@ export const site = {
      */
     face: { photo: "/placeholder/tryon-face.webp", alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
   },
+  steps: {
+    kicker: "How it works",
+    title: { before: "From eye test to ", accent: "ready", after: " in 48 hours" },
+    list: [
+      { title: "Eye test", text: "Twenty calm minutes with our optometrist, free with any frame.", photo: "/placeholder/steps/step-1.webp", alt: "An optometrist fitting a trial frame on a woman" },
+      { title: "Pick frame + lenses", text: "Try every frame on, then choose lenses that suit your day.", photo: "/placeholder/steps/step-2.webp", alt: "Hands choosing glasses from a wall of frames" },
+      { title: "Made in our lab", text: "Lenses cut, fitted and checked by hand, right here in Agdal.", photo: "/placeholder/steps/step-3.webp", alt: "Hands fixing a pair of glasses with fine tools" },
+      { title: "Ready in 48 h", text: "Pick them up and we adjust them to your face, free for life.", photo: "/placeholder/steps/step-4.webp", alt: "A pair of glasses resting on an open book" },
+    ],
+  },
+  reels: {
+    kicker: "Worn in Rabat",
+    title: { before: "Frames for ", accent: "every day", after: "" },
+    prev: "Previous clip",
+    next: "Next clip",
+    wearing: "Wearing",
+    /** videos live in /media/reels (not in git), posters in /placeholder/reels */
+    list: [
+      { id: "reel-1", frame: "atlas", colour: "black", alt: "A woman in round glasses looks into the camera" },
+      { id: "reel-2", frame: "agdal", colour: "black", alt: "A man adjusts his glasses" },
+      { id: "reel-3", frame: "atlas", colour: "gold", alt: "A woman in round gold glasses smiles" },
+      { id: "reel-4", frame: "midnight", colour: "gold", alt: "A woman lowers her sunglasses in the sun" },
+      { id: "reel-5", frame: "midnight", colour: "black", alt: "A woman in sunglasses on the beach" },
+    ] satisfies { id: string; frame: FrameId; colour: string; alt: string }[],
+  },
+  reviews: {
+    kicker: "Reviews",
+    title: { before: "What our clients ", accent: "see", after: "" },
+    rating: "4.9 / 5",
+    ratingNote: "from our clients",
+    /** made-up reviews for this concept shop (see the footer note) */
+    list: [
+      { name: "Fatima Zahra B.", what: "Eye test · Atlas", stars: 5, photo: "/placeholder/reviews/review-1.webp", text: "Years of headaches with my old lenses. They found the problem in one test, and my glasses were ready two days later." },
+      { name: "Salma E.", what: "Repair", stars: 5, photo: "/placeholder/reviews/review-2.webp", text: "I came in for one lost screw and left with a frame so well adjusted I forget I'm wearing it." },
+      { name: "Youssef A.", what: "Midnight · Gold", stars: 4, photo: "/placeholder/reviews/review-3.webp", text: "My sunglasses survived a whole summer in Essaouira. The spring hinges are the real thing." },
+      { name: "Mehdi K.", what: "Eye test · Agdal", stars: 5, photo: "/placeholder/reviews/review-4.webp", text: "Test, frame and lenses sorted in one visit. Picked them up on Thursday, perfectly straight." },
+    ],
+  },
   lab: {
     kicker: "The Lab",
     title: "Built to come apart",

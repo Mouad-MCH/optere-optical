@@ -4,8 +4,13 @@
 
 1. Start **every** prompt with the style block below, then add the prompt for that image.
 2. Generate at the highest quality the tool offers. Save the raw file as `media/raw/<file name>`.
-3. Run `npm run media` and it makes the web versions (WebP/AVIF, AV1 + MP4, posters).
+   The name is what matters: `.jpg`, `.png` or `.webp` all work for photos, `.mp4`, `.mov` or `.webm` for reels.
+3. Run `npm run media`. It makes the web versions (AVIF + WebP in several widths, AV1 + MP4 clips, posters),
+   lists what is still missing, and the site switches to each file as soon as it is made.
+   Files that are already done are skipped; `npm run media -- --force` redoes everything.
 4. Real brand logos must never appear. If one shows up in a result, regenerate it.
+5. When a photo or reel arrives, also update its `alt` text in `src/content/site.ts` (the current text describes the
+   Pexels stand-in), and for `tryon-face` the `tryon.face` numbers (see B).
 
 ### Style block (paste first, every time)
 
@@ -47,32 +52,34 @@ The 3D glasses drop onto this face on the page, so the person must **not** wear 
 
 | File | Prompt |
 |---|---|
-| `review-1.jpg` | Portrait of a Moroccan man in his 60s with white hair and thin gold glasses, grey cardigan, kind smile. |
-| `review-2.jpg` | Portrait of a female university student in her early 20s with long dark hair and round black glasses, denim jacket, laughing. |
-| `review-3.jpg` | Portrait of a man in his 30s in a navy blazer wearing rectangular black glasses, office background softly blurred, confident. |
-| `review-4.jpg` | Portrait of a woman in her 50s wearing a patterned headscarf and tortoiseshell glasses, warm smile, soft daylight. |
+| `review-1.jpg` | Portrait of a Moroccan woman in her 40s with dark hair tied back wearing thin round silver metal glasses, soft grey cardigan, kind smile. (Fatima Zahra B., "Eye test · Atlas") |
+| `review-2.jpg` | Portrait of a female university student in her early 20s with long dark hair and round black glasses, denim jacket, laughing. (Salma E., "Repair") |
+| `review-3.jpg` | Portrait of a Moroccan man in his 30s outdoors in bright sun wearing angular gold metal sunglasses with amber lenses and small side shields, linen shirt, confident smile. (Youssef A., "Midnight · Gold") |
+| `review-4.jpg` | Portrait of a Moroccan man in his 50s with a short grey beard wearing browline glasses (tortoiseshell acetate brows on a thin gold metal rim), navy knit sweater, warm smile, soft daylight. (Mehdi K., "Eye test · Agdal") |
 
 ## E. Video reels: 5 clips (vertical 9:16, 1080×1920, 6–8 s, no sound needed)
 
 Add this to the style block for videos: *Smooth slow camera movement, natural motion, realistic, no cuts.*
 
+Each clip has a "Wearing <frame> · <colour>" tag on the site, so the glasses in the clip must match it (shown in brackets). The glasses must already be on the face and clearly visible **from the very first frame**: frame 0 becomes the poster, which is all that phones on Save-Data, reduced motion and the side clips show. Keep the face in the middle: the clip is cut to 720×1280 and to 8 s at most.
+
 | File | Prompt |
 |---|---|
-| `reel-1.mp4` | A young woman at a sunny café terrace in Rabat puts on round tortoiseshell glasses, looks up and smiles at the camera. Slow push-in. |
-| `reel-2.mp4` | A man at a wooden desk with a laptop adjusts his tortoiseshell browline glasses and leans back, relaxed. Slow orbit to the side. |
-| `reel-3.mp4` | Three friends in a bright optical shop try on glasses in front of a mirror and laugh together. Handheld, gentle movement. |
-| `reel-4.mp4` | Close-up of a woman by the sea at golden hour wearing angular gold metal sunglasses with amber lenses, turning her head slowly toward the camera, wind in her hair. |
-| `reel-5.mp4` | An optician gently fits a pair of thin metal glasses onto a smiling older man's face in a calm minimalist shop. Slow push-in. |
+| `reel-1.mp4` | A young woman wearing thin round black metal glasses sits at a sunny café terrace in Rabat, looks up from her coffee and smiles at the camera. Slow push-in. (Atlas · Black) |
+| `reel-2.mp4` | A man at a wooden desk with a laptop adjusts his browline glasses (black acetate brows on a thin silver metal rim) and leans back, relaxed. Slow orbit to the side. (Agdal · Black) |
+| `reel-3.mp4` | In a bright optical shop, a young woman already wearing thin round gold metal glasses looks at herself in a mirror, turns to the camera and laughs, two friends softly blurred behind her. Handheld, gentle movement. (Atlas · Gold) |
+| `reel-4.mp4` | Close-up of a woman by the sea at golden hour wearing angular gold metal sunglasses with amber lenses and small side shields, turning her head slowly toward the camera, wind in her hair. (Midnight · Gold) |
+| `reel-5.mp4` | A woman walking on a sunny beach wearing angular black metal sunglasses with dark smoke lenses and small side shields, she stops and smiles at the camera. Slow push-in. (Midnight · Black) |
 
 ## F. Book section opening photo (horizontal 16:9, ~2400×1350)
 
-Shown at the top of the Book / visit section (it used to be a separate call-to-action band).
+Shown at the top of the Book / visit section, cut to a wide 2:1 band, so a little of the top and bottom is lost: keep every head in the middle of the frame with space above.
 
 | File | Prompt |
 |---|---|
 | `cta-group.jpg` | Group portrait of five people of different ages (20s to 60s), Mediterranean and North African features, all wearing different glasses, earthy beige and brown clothing, standing close together, warm studio light, sage-green backdrop. |
 
-## G. Visit us (horizontal 3:2, ~2400×1600)
+## G. Visit us (horizontal 4:3, ~2000×1500)
 
 | File | Prompt |
 |---|---|

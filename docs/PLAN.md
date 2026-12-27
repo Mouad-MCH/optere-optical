@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Until step 7, the booking form hands its details to WhatsApp.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Until step 7, the booking form hands its details to WhatsApp. Step 6: the `npm run media` script is built; the site shows the Pexels placeholders until the AI files from PROMPTS.md are made.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -29,7 +29,10 @@ Every decision below came from the grilling session (Q1–Q27).
 4. At most 1–2 videos play at once. In the reels carousel, only the centred one plays.
 5. With reduced motion or Save-Data on, visitors get still images instead of video and simple fades instead of animation.
 6. Videos are kept out of git: they live in `media/` (ignored by git) during development and in R2 in production. The placeholder reels are made by hand with ffmpeg into `public/media/reels/` (also ignored, AV1 WebM + H.264 MP4, 720×1280, 6 s, 0.2–0.6 MB each); their posters are in `public/placeholder/reels/` and are in git, so a fresh copy of the site shows posters until the videos are added.
-7. One script, `npm run media`, makes every size, format and poster.
+7. One script, `npm run media` (`scripts/media.mjs`), makes every size, format and poster from `media/raw/`:
+   - photos → `public/media/img/<name>-<width>.avif` + `.webp` (widths = shown size × 2), in git, shown by `<Photo>` as a `<picture>` with srcset;
+   - reels → `public/media/reels/<name>.webm` + `.mp4` (720×1280, ≤ 8 s, ≤ 30 fps, 8-bit, no sound, quality lowered until ≤ 1.5 MB; not in git) and a `.webp` poster from frame 0 (in git);
+   - `src/content/media.json` lists what is done. Anything not in it keeps its `/placeholder` file, so the AI files can arrive one at a time.
 
 ## 4. The 3D glasses (Q11, Q16, Q18, Q19)
 
@@ -88,7 +91,7 @@ Order changed in the step-5 grill: Reels now come before Reviews, so two dark se
 3. Loader + hero
 4. The Lab
 5. Sections 3–9 with placeholders: free stock photos and videos from Pexels (free license, no credit needed) in `public/placeholder/`, swapped out at step 6. Built in 3 batches with screenshots: frames + try-on · steps + reels + reviews · book + footer
-6. The `npm run media` script, then swap in the AI images and videos (see `PROMPTS.md`)
+6. The `npm run media` script, then swap in the AI images and videos (see `PROMPTS.md`). Script done and tested on the placeholders; the AI files are still to be made
 7. Booking form + WhatsApp + map
 8. `/try-on`
 9. Speed check (Lighthouse on mobile), then deploy to Vercel + R2

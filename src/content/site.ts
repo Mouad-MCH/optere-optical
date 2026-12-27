@@ -1,5 +1,6 @@
 // All site text lives here, so French and Arabic can be added later.
 import type { FrameId } from "@/components/glasses/frames";
+import { pic } from "@/lib/media";
 
 export const site = {
   name: "OPTÈRE",
@@ -39,8 +40,9 @@ export const site = {
     label: "Loading OPTÈRE",
   },
   /**
-   * Section headings: `accent` is set in the italic serif. Photos in /placeholder are free
-   * Pexels stand-ins until the AI images of step 6 (docs/PROMPTS.md).
+   * Section headings: `accent` is set in the italic serif.
+   * Photos are pic(name, placeholder): the AI file from `npm run media` once it is made
+   * (docs/PROMPTS.md), until then the free Pexels stand-in in /placeholder.
    */
   grid: {
     kicker: "The frames",
@@ -50,16 +52,16 @@ export const site = {
     inStore: "In store",
     tryInStore: "Try it in the shop",
     cards: [
-      { id: "atlas", name: "Atlas", shape: "Round, thin metal", photo: "/placeholder/grid-atlas.webp", alt: "A bearded man wearing thin round metal glasses" },
-      { id: "midnight", name: "Midnight", shape: "Metal sunglasses", photo: "/placeholder/grid-midnight.webp", alt: "A smiling woman wearing metal sunglasses" },
-      { id: "agdal", name: "Agdal", shape: "Browline", photo: "/placeholder/grid-agdal.webp", alt: "A man in a dark jacket wearing glasses, looking aside" },
+      { id: "atlas", name: "Atlas", shape: "Round, thin metal", photo: pic("grid-atlas", "/placeholder/grid-atlas.webp"), alt: "A bearded man wearing thin round metal glasses" },
+      { id: "midnight", name: "Midnight", shape: "Metal sunglasses", photo: pic("grid-midnight", "/placeholder/grid-midnight.webp"), alt: "A smiling woman wearing metal sunglasses" },
+      { id: "agdal", name: "Agdal", shape: "Browline", photo: pic("grid-agdal", "/placeholder/grid-agdal.webp"), alt: "A man in a dark jacket wearing glasses, looking aside" },
       {
         id: "aviator",
         name: "Aviator",
         shape: "Thin metal, teardrop",
         price: "1 490 MAD",
         colours: [{ name: "Gold", swatch: "#d6b46a" }, { name: "Silver", swatch: "#c8ccd2" }],
-        photo: "/placeholder/grid-aviator.webp",
+        photo: pic("grid-aviator", "/placeholder/grid-aviator.webp"),
         alt: "An older woman smiling in thin metal glasses",
       },
       {
@@ -68,7 +70,7 @@ export const site = {
         shape: "Bold acetate",
         price: "1 190 MAD",
         colours: [{ name: "Black", swatch: "#161616" }, { name: "Tortoise", swatch: "#6b3a1a" }],
-        photo: "/placeholder/grid-square.webp",
+        photo: pic("grid-square", "/placeholder/grid-square.webp"),
         alt: "A smiling woman in a headscarf wearing bold square glasses",
       },
       {
@@ -77,7 +79,7 @@ export const site = {
         shape: "Crystal acetate",
         price: "1 090 MAD",
         colours: [{ name: "Crystal", swatch: "#e9eef0" }, { name: "Smoke", swatch: "#6c6f73" }],
-        photo: "/placeholder/grid-clear.webp",
+        photo: pic("grid-clear", "/placeholder/grid-clear.webp"),
         alt: "A young man wearing clear round glasses",
       },
     ],
@@ -92,16 +94,16 @@ export const site = {
      * Where the glasses land on the photo, in % of the photo: the midpoint between the
      * pupils, the frame's width, and the head's tilt in degrees. Update when the photo changes.
      */
-    face: { photo: "/placeholder/tryon-face.webp", alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
+    face: { photo: pic("tryon-face", "/placeholder/tryon-face.webp"), alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
   },
   steps: {
     kicker: "How it works",
     title: { before: "From eye test to ", accent: "ready", after: " in 48 hours" },
     list: [
-      { title: "Eye test", text: "Twenty calm minutes with our optometrist, free with any frame.", photo: "/placeholder/steps/step-1.webp", alt: "An optometrist fitting a trial frame on a woman" },
-      { title: "Pick frame + lenses", text: "Try every frame on, then choose lenses that suit your day.", photo: "/placeholder/steps/step-2.webp", alt: "Hands choosing glasses from a wall of frames" },
-      { title: "Made in our lab", text: "Lenses cut, fitted and checked by hand, right here in Agdal.", photo: "/placeholder/steps/step-3.webp", alt: "Hands fixing a pair of glasses with fine tools" },
-      { title: "Ready in 48 h", text: "Pick them up and we adjust them to your face, free for life.", photo: "/placeholder/steps/step-4.webp", alt: "A pair of glasses resting on an open book" },
+      { title: "Eye test", text: "Twenty calm minutes with our optometrist, free with any frame.", photo: pic("step-1-eyetest", "/placeholder/steps/step-1.webp"), alt: "An optometrist fitting a trial frame on a woman" },
+      { title: "Pick frame + lenses", text: "Try every frame on, then choose lenses that suit your day.", photo: pic("step-2-frame", "/placeholder/steps/step-2.webp"), alt: "Hands choosing glasses from a wall of frames" },
+      { title: "Made in our lab", text: "Lenses cut, fitted and checked by hand, right here in Agdal.", photo: pic("step-3-lab", "/placeholder/steps/step-3.webp"), alt: "Hands fixing a pair of glasses with fine tools" },
+      { title: "Ready in 48 h", text: "Pick them up and we adjust them to your face, free for life.", photo: pic("step-4-ships", "/placeholder/steps/step-4.webp"), alt: "A pair of glasses resting on an open book" },
     ],
   },
   reels: {
@@ -110,7 +112,7 @@ export const site = {
     prev: "Previous clip",
     next: "Next clip",
     wearing: "Wearing",
-    /** videos live in /media/reels (not in git), posters in /placeholder/reels */
+    /** videos live in /media/reels (not in git); posters come from reelPoster() in lib/media */
     list: [
       { id: "reel-1", frame: "atlas", colour: "black", alt: "A woman in round glasses looks into the camera" },
       { id: "reel-2", frame: "agdal", colour: "black", alt: "A man adjusts his glasses" },
@@ -123,7 +125,7 @@ export const site = {
     kicker: "Book a visit",
     title: { before: "Book your ", accent: "eye test", after: "" },
     intro: "Twenty minutes with our optometrist, then all the time you need to choose.",
-    photo: "/placeholder/book-group.webp",
+    photo: pic("cta-group", "/placeholder/book-group.webp"),
     photoAlt: "Five friends in glasses and sunglasses posing together",
     form: {
       name: "Your name",
@@ -149,7 +151,7 @@ export const site = {
       hoursLabel: "Open",
       mapLink: "Open in Google Maps",
       mapAlt: "A simple map of Agdal with the shop on Avenue Fal Ould Oumeir",
-      photo: "/placeholder/shop.webp",
+      photo: pic("shop-interior", "/placeholder/shop.webp"),
       photoAlt: "Glasses on glass shelves in the shop",
     },
   },
@@ -168,10 +170,10 @@ export const site = {
     ratingNote: "from our clients",
     /** made-up reviews for this concept shop (see the footer note) */
     list: [
-      { name: "Fatima Zahra B.", what: "Eye test · Atlas", stars: 5, photo: "/placeholder/reviews/review-1.webp", text: "Years of headaches with my old lenses. They found the problem in one test, and my glasses were ready two days later." },
-      { name: "Salma E.", what: "Repair", stars: 5, photo: "/placeholder/reviews/review-2.webp", text: "I came in for one lost screw and left with a frame so well adjusted I forget I'm wearing it." },
-      { name: "Youssef A.", what: "Midnight · Gold", stars: 4, photo: "/placeholder/reviews/review-3.webp", text: "My sunglasses survived a whole summer in Essaouira. The spring hinges are the real thing." },
-      { name: "Mehdi K.", what: "Eye test · Agdal", stars: 5, photo: "/placeholder/reviews/review-4.webp", text: "Test, frame and lenses sorted in one visit. Picked them up on Thursday, perfectly straight." },
+      { name: "Fatima Zahra B.", what: "Eye test · Atlas", stars: 5, photo: pic("review-1", "/placeholder/reviews/review-1.webp"), text: "Years of headaches with my old lenses. They found the problem in one test, and my glasses were ready two days later." },
+      { name: "Salma E.", what: "Repair", stars: 5, photo: pic("review-2", "/placeholder/reviews/review-2.webp"), text: "I came in for one lost screw and left with a frame so well adjusted I forget I'm wearing it." },
+      { name: "Youssef A.", what: "Midnight · Gold", stars: 4, photo: pic("review-3", "/placeholder/reviews/review-3.webp"), text: "My sunglasses survived a whole summer in Essaouira. The spring hinges are the real thing." },
+      { name: "Mehdi K.", what: "Eye test · Agdal", stars: 5, photo: pic("review-4", "/placeholder/reviews/review-4.webp"), text: "Test, frame and lenses sorted in one visit. Picked them up on Thursday, perfectly straight." },
     ],
   },
   lab: {

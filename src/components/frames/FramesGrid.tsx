@@ -4,9 +4,11 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { frames, type FrameId } from "@/components/glasses/frames";
+import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
+import type { Pic } from "@/lib/media";
 import { reveal } from "@/lib/reveal";
 import { setSelection, useSelection } from "@/lib/selection";
 import styles from "./frames.module.css";
@@ -15,7 +17,7 @@ const is3d = (id: string): id is FrameId => id in frames;
 
 type Dot = { name: string; swatch: string; swatch2?: string };
 /** a card in site.grid; the 3D frames take their price and colours from frames.ts instead */
-type Card = { id: string; name: string; shape: string; photo: string; alt: string; price?: string; colours?: readonly Dot[] };
+type Card = { id: string; name: string; shape: string; photo: Pic; alt: string; price?: string; colours?: readonly Dot[] };
 
 /** Picks a frame for the hero (and The Lab) and goes back up to it. */
 function showAbove(frame: FrameId, colour: string) {
@@ -52,7 +54,7 @@ export function FramesGrid() {
           const body = (
             <>
               <span className={styles.photo}>
-                <Image src={card.photo} alt={card.alt} width={800} height={1000} unoptimized sizes="(max-width: 720px) 50vw, 33vw" />
+                <Photo pic={card.photo} alt={card.alt} width={800} height={1000} sizes="(max-width: 720px) 50vw, 33vw" />
                 {!live && <span className={styles.badge}>{g.inStore}</span>}
                 {info && (
                   <span className={styles.cutout}>

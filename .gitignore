@@ -43,5 +43,7 @@ next-env.d.ts
 # media: raw and processed videos/images live outside git (served from Cloudflare R2)
 /media/
 
-# processed placeholder videos (posters stay in public/placeholder)
-/public/media/
+# processed videos go to R2; the photos and posters next to them stay in git
+/public/media/**/*.mp4
+/public/media/**/*.webm
+/public/media/**/*.part*

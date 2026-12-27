@@ -51,6 +51,11 @@ body {
   overflow-x: clip;
 }
 
+/* <Photo> wraps its <img> in a <picture>; let the img lay out as if it were alone */
+picture {
+  display: contents;
+}
+
 img,
 video,
 canvas,

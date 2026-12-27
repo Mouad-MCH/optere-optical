@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
+import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
@@ -56,7 +56,7 @@ export function Book() {
       <Heading id="book-title" kicker={b.kicker} title={b.title} intro={b.intro} />
 
       <div className={styles.photo} data-reveal="clip">
-        <Image src={b.photo} alt={b.photoAlt} width={1600} height={800} unoptimized sizes="100vw" />
+        <Photo pic={b.photo} alt={b.photoAlt} width={1600} height={800} sizes="100vw" />
       </div>
 
       <div className={styles.grid}>
@@ -130,7 +130,7 @@ export function Book() {
               {b.visit.hoursLabel} {site.shop.hours}
             </p>
             <div className={styles.media}>
-              <Image src={b.visit.photo} alt={b.visit.photoAlt} width={1000} height={750} unoptimized sizes="(max-width: 820px) 50vw, 20vw" />
+              <Photo pic={b.visit.photo} alt={b.visit.photoAlt} width={1000} height={750} sizes="(max-width: 820px) 50vw, 20vw" />
               <AgdalMap label={b.visit.mapAlt} />
             </div>
             <a className={styles.mapLink} href={site.shop.mapsLink} target="_blank" rel="noopener noreferrer">

@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { frames } from "@/components/glasses/frames";
+import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
@@ -73,7 +74,7 @@ export function TryOnTeaser() {
 
       <div className={styles.phone} data-phone>
         <div className={styles.screen}>
-          <Image src={f.photo} alt={f.alt} width={720} height={960} unoptimized sizes="(max-width: 720px) 80vw, 22rem" />
+          <Photo pic={f.photo} alt={f.alt} width={720} height={960} sizes="(max-width: 720px) 80vw, 22rem" />
           <span className={styles.scan} data-scan aria-hidden />
           <svg className={styles.points} viewBox="0 0 75 100" aria-hidden>
             {points.map(([x, y], k) => (

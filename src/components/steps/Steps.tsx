@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
@@ -58,7 +58,7 @@ export function Steps() {
           {s.list.map((step, k) => (
             <li key={step.title} className={styles.step} data-step>
               <span className={styles.ring} data-ring>
-                <Image src={step.photo} alt={step.alt} width={640} height={640} unoptimized sizes="(max-width: 720px) 6rem, 12rem" />
+                <Photo pic={step.photo} alt={step.alt} width={640} height={640} sizes="(max-width: 720px) 6rem, 12rem" />
               </span>
               <span className={styles.num}>{pad(k + 1)}</span>
               <h3 className={styles.title}>{step.title}</h3>

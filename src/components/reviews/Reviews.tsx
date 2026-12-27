@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { Photo } from "@/components/photo/Photo";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
@@ -59,7 +59,7 @@ export function Reviews() {
               <Stars value={r.stars} />
               <blockquote className={styles.quote}>“{r.text}”</blockquote>
               <div className={styles.who}>
-                <Image src={r.photo} alt="" width={240} height={240} unoptimized />
+                <Photo pic={r.photo} alt="" width={240} height={240} sizes="2.6rem" />
                 <span>
                   <b>{r.name}</b>
                   <small>{r.what}</small>

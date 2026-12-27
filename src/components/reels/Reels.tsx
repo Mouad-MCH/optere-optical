@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { useGSAP } from "@gsap/react";
 import { frames } from "@/components/glasses/frames";
+import { reelPoster } from "@/lib/media";
 import { Heading } from "@/components/section/Heading";
 import section from "@/components/section/section.module.css";
 import { site } from "@/content/site";
@@ -150,7 +151,7 @@ export function Reels() {
                   loop
                   playsInline
                   preload="none"
-                  poster={`/placeholder/reels/${clip.id}.webp`}
+                  poster={reelPoster(clip.id)}
                   aria-label={clip.alt}
                   disablePictureInPicture
                 >

@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { frameIds, frames } from "@/components/glasses/frames";
 import { site } from "@/content/site";
 import { onIntroDone } from "@/lib/intro";
+import { setSelection } from "@/lib/selection";
 import styles from "./hero.module.css";
 
 gsap.registerPlugin(useGSAP, SplitText);
@@ -105,6 +106,9 @@ export function Hero() {
       onComplete: () => {
         setFi(nextFi);
         setCi(nextCi);
+        // The Lab further down shows the same frame and colour
+        const f = frameIds[nextFi];
+        setSelection({ frame: f, colour: frames[f].colours[nextCi].id });
       },
     });
     if (d && !still) {

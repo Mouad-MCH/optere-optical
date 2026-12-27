@@ -51,7 +51,7 @@ export function buildAtlas(): Model {
   const wire = offsetOutline(pts, RIM); // centre line of the rim wire
 
   // ---------- front: 2 rims, bridge and brow bar ----------
-  const front = b.part("Frame", [0, 0, 0]);
+  const front = b.anchor(b.part("Frame", [0, 0, 0]), cx + A * 0.72, A * 0.72, 0);
   for (const side of [1, -1]) {
     const curve = new THREE.CatmullRomCurve3(wire.map(([x, y]) => V(side * (x + cx), y, 0)), true, "centripetal");
     b.put(front, new THREE.TubeGeometry(curve, 260, RIM, 10, true), "frame");
@@ -66,7 +66,7 @@ export function buildAtlas(): Model {
   b.put(front, sweep([V(-xt, yt, 0), V(0, yt + 0.012, 0.008), V(xt, yt, 0)], () => [RIM * 0.8, RIM * 0.8], { n: 2, ring: 12, seg: 40, round: RIM * 0.8 }), "frame");
 
   // ---------- lenses: slightly curved ----------
-  const lenses = b.part("Lenses", [0, 0, 0.5]);
+  const lenses = b.anchor(b.part("Lenses", [0, 0.06, 0.32]), cx + 0.1, -0.1, -0.01);
   const lensPts = offsetOutline(pts, RIM * 0.5);
   for (const side of [1, -1]) {
     const shape = new THREE.Shape((side === 1 ? lensPts : mirror(lensPts)).map(([x, y]) => new THREE.Vector2(x, y)));
@@ -79,10 +79,11 @@ export function buildAtlas(): Model {
   }
 
   // ---------- hinges + screws ----------
-  const hinges = b.part("Hinges", [0, 0.38, -0.05]);
+  const hinges = b.part("Hinges", [0, 0.22, -0.05]);
   const yh = A * 0.42;
   const xo = cx + edgeAt(pts, yh, "outer")[0] + RIM;
   const hingeX = xo + 0.04, hingeZ = -0.03, hingeH = 0.045;
+  b.anchor(hinges, hingeX, yh, hingeZ);
   for (const side of [1, -1]) {
     b.put(hinges, new THREE.BoxGeometry(0.034, hingeH, 0.07), "frame", [side * hingeX, yh, hingeZ]);
     b.put(hinges, new THREE.BoxGeometry(0.06, 0.03, 0.026), "frame", [side * (xo + 0.015), yh, -0.005]);
@@ -96,18 +97,21 @@ export function buildAtlas(): Model {
     new THREE.Vector2(1.2, -0.075), new THREE.Vector2(1.33, -0.2),
   ]);
   for (const side of [-1, 1] as const) {
-    const arm = b.part("Arms", [side * 0.5, 0, -0.25]);
+    // the arm's home is its hinge, so it can fold there; its points are relative to the hinge
+    const arm = b.fold(b.at(b.part("Arms", [side * 0.3, 0.04, -0.22]), side * hingeX, yh, hingeZ), side);
     const splay = side * 0.05;
-    const p = path.getSpacedPoints(16).map((q) => V(side * hingeX + q.x * splay, yh + q.y, hingeZ - 0.035 - q.x));
+    b.anchor(arm, splay * 0.7, -0.004, -0.78);
+    const p = path.getSpacedPoints(16).map((q) => V(q.x * splay, q.y, -0.035 - q.x));
     b.put(arm, sweep(p, () => [0.011, 0.011], { n: 2, ring: 10, seg: 120, round: 0.011 }), "frame");
     b.put(arm, sweep(p, () => [0.02, 0.02], { n: 2, ring: 14, seg: 60, round: 0.02, t0: 0.66, t1: 1 }), "tip");
   }
 
   // ---------- nose pads on little wire arms ----------
-  const pads = b.part("Nose pads", [0, -0.42, 0.2]);
+  const pads = b.part("Nose pads", [0, -0.26, 0.14]);
   const yp = -A * 0.2;
   const padEdge = edgeAt(pts, yp, "inner");
   const xp = cx + padEdge[0] + 0.03;
+  b.anchor(pads, xp, yp, -0.075);
   for (const side of [1, -1]) {
     const pad = new THREE.SphereGeometry(1, 18, 12);
     pad.scale(0.026, 0.046, 0.012);

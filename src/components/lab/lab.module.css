@@ -1,0 +1,322 @@
+.lab {
+  position: relative;
+  --lab-bg: var(--cream-deep); /* light beige */
+  --lab-accent: #2e3322; /* deep olive for labels and the button */
+  background: var(--lab-bg);
+  color: var(--ink);
+}
+
+/* 1 screen pinned + 3 screens of scroll. Only when motion is allowed, so the page never jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  .lab {
+    height: 400svh;
+  }
+}
+
+/* ---------- the pinned stage ---------- */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 22rem;
+  overflow: clip;
+  touch-action: pan-y; /* up/down still scrolls the page; left/right turns the glasses */
+  cursor: grab;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+/* a soft white light behind the glasses, so the frame stands off the beige */
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 42% at 44% 52%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 44% 50%, rgb(255 255 255 / 0.35), transparent 75%);
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.poster {
+  position: absolute;
+  top: 50%;
+  left: 44%;
+  width: min(80vw, 52rem, 100svh * 1.2);
+  translate: -50% -50%;
+  opacity: 0.9;
+  transition: opacity 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.poster[data-hidden="true"] {
+  opacity: 0;
+}
+
+/* ---------- text ---------- */
+.head {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  max-width: min(34rem, 46vw);
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.head[data-hide="true"] {
+  opacity: 0;
+}
+
+.kicker {
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lab-accent);
+}
+
+.title {
+  margin-top: 0.4rem;
+  font-family: var(--font-accent);
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.intro {
+  max-width: 24rem;
+  margin-top: 0.9rem;
+  font-size: var(--step--1);
+  line-height: 1.55;
+  opacity: 0.72;
+  transition: opacity 0.4s;
+}
+
+/* the intro steps aside once the parts start coming apart */
+.head .intro[data-hide="true"] {
+  opacity: 0;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--gutter);
+  translate: -50% 0;
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+  white-space: nowrap;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.hint[data-hide="true"] {
+  opacity: 0;
+}
+
+/* ---------- label: line + box ---------- */
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.lines line {
+  stroke: var(--lab-accent);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.lines circle {
+  fill: var(--lab-accent);
+}
+
+.callout {
+  position: absolute;
+  right: var(--gutter);
+  top: 58%; /* below the arms, which fly out at mid-height */
+  width: min(19rem, 30vw);
+  padding-left: 1rem;
+  border-left: 1px solid var(--lab-accent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.callout[data-show="true"] {
+  opacity: 1;
+}
+
+.count {
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.count b {
+  color: var(--lab-accent);
+  font-weight: 600;
+}
+
+.partTitle {
+  margin-top: 0.35rem;
+  font-family: var(--font-accent);
+  font-size: var(--step-2);
+  line-height: 1.05;
+}
+
+.note {
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.cta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gutter) * 1.5);
+  translate: -50% 12px;
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  background: var(--lab-accent);
+  color: var(--cream);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-out), translate 0.45s var(--ease-out), visibility 0.45s, background 0.25s;
+}
+
+.cta[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+}
+
+.cta:hover {
+  background: #434a32;
+}
+
+/* ---------- still version ---------- */
+.still {
+  display: none;
+  background: radial-gradient(ellipse 50% 32% at 50% 48%, rgb(255 255 255 / 0.35), transparent 75%);
+  gap: 2rem;
+  padding: calc(var(--gutter) * 2) var(--gutter);
+  justify-items: center;
+}
+
+.stillHead {
+  justify-self: start;
+  max-width: 32rem;
+}
+
+.still img {
+  width: min(100%, 60rem);
+  height: auto;
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 2rem;
+  width: 100%;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.list li {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(28 31 26 / 0.15);
+}
+
+.list b {
+  display: block;
+  font-weight: 600;
+}
+
+.stillCta {
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  background: var(--lab-accent);
+  color: var(--cream);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none;
+  }
+  .still {
+    display: grid;
+  }
+}
+
+.lab[data-mode="still"] {
+  height: auto;
+}
+
+.lab[data-mode="still"] .stage {
+  display: none;
+}
+
+.lab[data-mode="still"] .still {
+  display: grid;
+}
+
+/* ---------- portrait screens (phones, tablets): one label under the glasses ----------
+   Same rule as the 3D scene (width / height ≤ 1), so the box and the line always agree. */
+@media (max-aspect-ratio: 1/1) {
+  .head {
+    right: var(--gutter);
+  }
+
+  .title {
+    font-size: var(--step-2);
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .poster {
+    left: 50%;
+    top: 46%;
+    width: 92vw;
+  }
+
+  .callout {
+    top: auto;
+    bottom: calc(var(--gutter) * 1.5);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    translate: none;
+  }
+
+  .hint {
+    white-space: normal;
+    text-align: center;
+    width: calc(100% - 2 * var(--gutter));
+  }
+}

@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Center, ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
+import { Center, ContactShadows, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { Glasses } from "@/components/glasses/Glasses";
+import { StudioLight } from "@/components/glasses/StudioLight";
 import { allShots, frameIds, frames, type FrameId } from "@/components/glasses/frames";
 import type { Model } from "@/components/glasses/model";
 import styles from "./studio.module.css";
@@ -17,35 +18,8 @@ declare global {
   }
 }
 
-/**
- * Studio light from Midnight: a dark room with bright cards around the glasses.
- * Metal needs dark surroundings to read as metal; the cards give the long highlights.
- */
-const cards: [w: number, h: number, pos: [number, number, number], color: string, intensity: number][] = [
-  [15, 4, [0, 13, -2], "#ffffff", 9],
-  [2.5, 14, [-13, 4, 5], "#eaf3ff", 12],
-  [1.6, 12, [12, 3, 8], "#ffe6cc", 10],
-  [9, 1.2, [3, 6, 13], "#ffffff", 7],
-  [14, 3, [-2, 3, -14], "#cfe4ff", 5],
-  [1, 9, [5, 1, 13], "#ffffff", 4],
-  [16, 9, [-4, -3, 16], "#b9cbe0", 0.55],
-  [3, 8, [-7, 2, 12], "#ffffff", 3.5],
-  [8, 8, [0, -12, 4], "#8094b0", 0.35],
-];
-
-function StudioLight() {
-  return (
-    <Environment resolution={512} frames={1}>
-      <color attach="background" args={[0.035, 0.04, 0.05]} />
-      {cards.map(([w, h, pos, color, intensity], i) => (
-        <Lightformer key={i} form="rect" scale={[w, h, 1]} position={pos} color={color} intensity={intensity} target={[0, 0, 0]} />
-      ))}
-    </Environment>
-  );
-}
-
 /** In shot mode: tell the capture script when the picture is ready, and how to grab it. */
-function ShotSignal({ ready }: { ready: boolean }) {
+function ShotSignal({ ready, onSettled }: { ready: boolean; onSettled: () => void }) {
   const gl = useThree((s) => s.gl);
   const frameCount = useRef(0);
   useEffect(() => {
@@ -63,14 +37,18 @@ function ShotSignal({ ready }: { ready: boolean }) {
   useFrame(() => {
     if (!ready) return;
     frameCount.current += 1;
+    // a few frames in, the parts sit where they belong (taken apart for The Lab): centre on that
+    if (frameCount.current === 4) onSettled();
     if (frameCount.current === 30) window.__shotReady = true;
   });
   return null;
 }
 
-function parseShot(): { frame: FrameId; colour: string } | null {
-  const id = new URLSearchParams(window.location.search).get("shot");
-  return allShots.find((s) => s.id === id) ?? null;
+/** ?shot=atlas-silver renders a hero still; add &explode=1 for The Lab still (all parts apart) */
+function parseShot(): { frame: FrameId; colour: string; explode: number } | null {
+  const q = new URLSearchParams(window.location.search);
+  const shot = allShots.find((s) => s.id === q.get("shot"));
+  return shot ? { ...shot, explode: Number(q.get("explode") ?? 0) } : null;
 }
 
 export default function Studio() {
@@ -80,6 +58,8 @@ export default function Studio() {
   const [explode, setExplode] = useState(0);
   const [spin, setSpin] = useState(true);
   const [ready, setReady] = useState<FrameId | null>(null);
+  const [settled, setSettled] = useState(false);
+  const onSettled = useCallback(() => setSettled(true), []);
 
   const onReady = useCallback(
     (model: Model) => {
@@ -110,8 +90,8 @@ export default function Studio() {
 
         {shot ? (
           // still image: a gentle three-quarter view, centred on the whole pair (arms included)
-          <Center cacheKey={loading ? 0 : 1}>
-            <Glasses frame={frame} colour={colour} instant quality="fine" rotation={[0.1, -0.42, 0]} onReady={onReady} />
+          <Center cacheKey={loading ? 0 : settled ? 2 : 1}>
+            <Glasses frame={frame} colour={colour} explode={shot.explode} instant quality="fine" rotation={[0.1, -0.42, 0]} onReady={onReady} />
           </Center>
         ) : (
           <Glasses frame={frame} colour={colour} explode={explode} position={[0, 0.05, 0.6]} onReady={onReady} />
@@ -120,7 +100,7 @@ export default function Studio() {
         <ContactShadows position={[0, -0.42, 0]} opacity={0.32} scale={5} blur={2.6} far={1.2} />
 
         {shot ? (
-          <ShotSignal ready={!loading} />
+          <ShotSignal ready={!loading} onSettled={onSettled} />
         ) : (
           <OrbitControls makeDefault autoRotate={spin} autoRotateSpeed={1.2} enablePan={false} minDistance={1.6} maxDistance={7} />
         )}

@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Until step 7, the booking form hands its details to WhatsApp. Step 6: the `npm run media` script is built; the site shows the Pexels placeholders until the AI files from PROMPTS.md are made.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Step 7: the booking form saves to a Google Sheet through a server action + Apps Script (docs/BOOKING.md), and falls back to WhatsApp when the Sheet isn't set up or fails. Step 6: the `npm run media` script is built; the site shows the Pexels placeholders until the AI files from PROMPTS.md are made.
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -92,6 +92,6 @@ Order changed in the step-5 grill: Reels now come before Reviews, so two dark se
 4. The Lab
 5. Sections 3–9 with placeholders: free stock photos and videos from Pexels (free license, no credit needed) in `public/placeholder/`, swapped out at step 6. Built in 3 batches with screenshots: frames + try-on · steps + reels + reviews · book + footer
 6. The `npm run media` script, then swap in the AI images and videos (see `PROMPTS.md`). Script done and tested on the placeholders; the AI files are still to be made
-7. Booking form + WhatsApp + map
+7. Booking form + WhatsApp + map. Done: Google Sheet via Apps Script (no emails), half-hour slots in Casablanca time, honeypot + a per-visitor limit, a "booked" panel with an .ics file, WhatsApp as the fallback; the drawn map stays (no Google Maps embed)
 8. `/try-on`
 9. Speed check (Lighthouse on mobile), then deploy to Vercel + R2

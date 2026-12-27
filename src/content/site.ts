@@ -135,11 +135,33 @@ export const site = {
       whatOptions: ["Eye test", "Fitting", "Repair"],
       date: "Day",
       time: "Time",
-      closedSunday: "We're closed on Sundays. Please pick another day.",
       submit: "Book my visit",
-      /** shown until the form is connected (step 7) */
-      notYet: "Online booking isn't connected yet. Send the same details on WhatsApp and we'll confirm within the hour.",
+      sending: "Booking…",
+      /** under a field the server (or the browser) found wrong */
+      errors: {
+        name: "Please write your name.",
+        phone: "Please check the number: 9 to 15 digits.",
+        what: "Please pick what the visit is for.",
+        date: "Please pick a day in the next three months.",
+        closed: "We're closed on Sundays. Please pick another day.",
+        past: "That time has already passed. Please pick a later one.",
+        time: "Please pick a time.",
+      },
+      /** when the booking can't be saved, the same details go to WhatsApp */
+      unavailable: "Online booking is resting right now. Send the same details on WhatsApp and we'll confirm within the hour.",
+      failed: "Something went wrong on our side. Send the same details on WhatsApp and we'll confirm within the hour.",
+      limited: "That's a lot of bookings in a few minutes. Wait a little, or send this one on WhatsApp.",
       sendOnWhatsapp: "Send on WhatsApp",
+    },
+    done: {
+      title: "You're booked in",
+      text: "We'll call or WhatsApp you before the day to confirm.",
+      ref: "Booking",
+      calendar: "Add to calendar",
+      change: "Change it on WhatsApp",
+      another: "Book another visit",
+      /** OPTÈRE is a portfolio piece */
+      concept: "OPTÈRE is a concept project: no real appointment is made.",
     },
     whatsapp: {
       title: "Rather chat?",

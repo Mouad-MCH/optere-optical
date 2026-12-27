@@ -1,3 +1,5 @@
+import { Book } from "@/components/book/Book";
+import { Footer } from "@/components/footer/Footer";
 import { FramesGrid } from "@/components/frames/FramesGrid";
 import { Hero } from "@/components/hero/Hero";
 import { Lab } from "@/components/lab/Lab";
@@ -23,7 +25,9 @@ export default function Home() {
         <Steps />
         <Reels />
         <Reviews />
+        <Book />
       </main>
+      <Footer />
     </>
   );
 }

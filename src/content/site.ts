@@ -10,6 +10,11 @@ export const site = {
     address: "18 Avenue Fal Ould Oumeir, Agdal, Rabat",
     hours: "Mon–Sat 10:00–20:00",
     whatsapp: "+212 6XX XXX XXX",
+    /** placeholder number until the real one is known */
+    whatsappLink: "https://wa.me/212600000000",
+    mapsLink: "https://www.google.com/maps/search/?api=1&query=Avenue+Fal+Ould+Oumeir+Agdal+Rabat",
+    /** opening times for the booking form: Monday–Saturday, last slot 19:30 */
+    open: { from: 10, to: 20, closedDay: 0 },
   },
   nav: [
     { label: "Shop", href: "#frames" },
@@ -113,6 +118,48 @@ export const site = {
       { id: "reel-4", frame: "midnight", colour: "gold", alt: "A woman lowers her sunglasses in the sun" },
       { id: "reel-5", frame: "midnight", colour: "black", alt: "A woman in sunglasses on the beach" },
     ] satisfies { id: string; frame: FrameId; colour: string; alt: string }[],
+  },
+  book: {
+    kicker: "Book a visit",
+    title: { before: "Book your ", accent: "eye test", after: "" },
+    intro: "Twenty minutes with our optometrist, then all the time you need to choose.",
+    photo: "/placeholder/book-group.webp",
+    photoAlt: "Five friends in glasses and sunglasses posing together",
+    form: {
+      name: "Your name",
+      phone: "Phone",
+      phoneHint: "+212 6…",
+      what: "What for",
+      whatOptions: ["Eye test", "Fitting", "Repair"],
+      date: "Day",
+      time: "Time",
+      closedSunday: "We're closed on Sundays. Please pick another day.",
+      submit: "Book my visit",
+      /** shown until the form is connected (step 7) */
+      notYet: "Online booking isn't connected yet. Send the same details on WhatsApp and we'll confirm within the hour.",
+      sendOnWhatsapp: "Send on WhatsApp",
+    },
+    whatsapp: {
+      title: "Rather chat?",
+      text: "Message us on WhatsApp, we answer during opening hours.",
+      cta: "WhatsApp us",
+    },
+    visit: {
+      title: "Visit the shop",
+      hoursLabel: "Open",
+      mapLink: "Open in Google Maps",
+      mapAlt: "A simple map of Agdal with the shop on Avenue Fal Ould Oumeir",
+      photo: "/placeholder/shop.webp",
+      photoAlt: "Glasses on glass shelves in the shop",
+    },
+  },
+  footer: {
+    instagram: "@optere.rabat",
+    menu: "Menu",
+    visit: "Visit",
+    contact: "Contact",
+    rights: "© 2026 OPTÈRE",
+    concept: "A concept project. OPTÈRE is not a real shop.",
   },
   reviews: {
     kicker: "Reviews",

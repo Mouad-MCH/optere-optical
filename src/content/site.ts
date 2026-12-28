@@ -96,6 +96,31 @@ export const site = {
      */
     face: { photo: pic("tryon-face", "/placeholder/tryon-face.webp"), alt: "A smiling woman looking into her phone camera", x: 50.8, y: 42.6, width: 40, tilt: -3 },
   },
+  /** the /try-on page */
+  tryOnPage: {
+    title: "Virtual try-on",
+    heading: { before: "Try every frame ", accent: "on", after: "" },
+    intro: "Open your camera and the frames sit on your face, live. Turn your head, switch frames and colours.",
+    privacy: "It all runs on your phone. No photo ever leaves it.",
+    openCamera: "Open camera",
+    back: "OPTÈRE",
+    book: "Book a fitting",
+    frameLabel: "Frame",
+    colourLabel: "Colour",
+    sizeLabel: "Size",
+    status: {
+      camera: "Opening the camera…",
+      tracker: "Getting the face tracking ready…",
+      noFace: "Look straight at the camera",
+    },
+    errors: {
+      denied: "The camera is blocked. Allow it for this site in your browser settings, then try again.",
+      missing: "We couldn't find a camera on this device.",
+      busy: "Another app is using the camera. Close it, then try again.",
+      failed: "The try-on couldn't start on this device.",
+    },
+    retry: "Try again",
+  },
   steps: {
     kicker: "How it works",
     title: { before: "From eye test to ", accent: "ready", after: " in 48 hours" },

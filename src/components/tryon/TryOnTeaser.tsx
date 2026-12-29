@@ -15,7 +15,7 @@ import styles from "./tryon.module.css";
 
 /**
  * Try-on teaser: a face in a phone, a quick "scan", then the frame picked in the hero drops onto it.
- * The real camera try-on is /try-on (step 8); until then the button says "Coming soon".
+ * The button opens /try-on with the same frame and colour.
  */
 export function TryOnTeaser() {
   const root = useRef<HTMLElement>(null);
@@ -62,9 +62,9 @@ export function TryOnTeaser() {
       <div className={styles.text}>
         <Heading id="tryon-title" kicker={t.kicker} title={t.title} intro={t.text} />
         <div className={styles.actions} data-reveal="up">
-          <button type="button" className={styles.cta} disabled>
+          <a href={`/try-on?frame=${frame}&colour=${colour}`} className={styles.cta}>
             {t.cta}
-          </button>
+          </a>
           <p className={styles.privacy}>
             <Lock />
             {t.privacy}

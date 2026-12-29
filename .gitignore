@@ -48,3 +48,6 @@ next-env.d.ts
 /public/media/**/*.mp4
 /public/media/**/*.webm
 /public/media/**/*.part*
+
+# MediaPipe runtime, copied from node_modules by scripts/mediapipe.mjs
+/public/mediapipe/wasm/

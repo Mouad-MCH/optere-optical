@@ -19,6 +19,7 @@ export const site = {
   },
   nav: [
     { label: "Shop", href: "#frames" },
+    { label: "Try on", href: "/try-on" },
     { label: "Eye test", href: "#book" },
     { label: "The Lab", href: "#lab" },
     { label: "Visit us", href: "#visit" },
@@ -89,7 +90,7 @@ export const site = {
     title: { before: "See them on ", accent: "your face", after: "" },
     text: "Open your camera and every frame sits on your face, live. Switch colours, take a photo, keep it.",
     privacy: "It all runs on your phone. No photo ever leaves it.",
-    cta: "Coming soon",
+    cta: "Try them on",
     /**
      * Where the glasses land on the photo, in % of the photo: the midpoint between the
      * pupils, the frame's width, and the head's tilt in degrees. Update when the photo changes.
@@ -103,8 +104,14 @@ export const site = {
     intro: "Open your camera and the frames sit on your face, live. Turn your head, switch frames and colours.",
     privacy: "It all runs on your phone. No photo ever leaves it.",
     openCamera: "Open camera",
+    upload: "Upload a photo",
+    otherPhoto: "Choose another photo",
     back: "OPTÈRE",
     book: "Book a fitting",
+    /** under the picker, once the glasses are on */
+    like: "Like it?",
+    /** the booking form opens with this choice picked: /?what=fitting#book */
+    bookLink: "/?what=fitting#book",
     frameLabel: "Frame",
     colourLabel: "Colour",
     sizeLabel: "Size",
@@ -112,14 +119,28 @@ export const site = {
       camera: "Opening the camera…",
       tracker: "Getting the face tracking ready…",
       noFace: "Look straight at the camera",
+      photo: "Finding your face…",
     },
+    noFacePhoto: "We couldn't find a face. Try a photo where you look straight at the camera.",
     errors: {
-      denied: "The camera is blocked. Allow it for this site in your browser settings, then try again.",
-      missing: "We couldn't find a camera on this device.",
+      denied: "The camera is blocked. Allow it for this site in your browser settings, then try again, or upload a photo.",
+      missing: "We couldn't find a camera on this device. You can upload a photo instead.",
       busy: "Another app is using the camera. Close it, then try again.",
       failed: "The try-on couldn't start on this device.",
+      slow: "This phone is a little slow for the live try-on. Upload a photo instead, or come and try them in the shop.",
+      no3d: "This browser can't show the 3D glasses. Come and try them in the shop.",
+      badPhoto: "We couldn't open that photo. Try a JPG or PNG.",
     },
     retry: "Try again",
+    photo: {
+      take: "Take photo",
+      download: "Download",
+      share: "Share",
+      again: "Back to the try-on",
+      /** file name: optere-atlas-silver.png */
+      file: "optere",
+      alt: "Your photo with the glasses on",
+    },
   },
   steps: {
     kicker: "How it works",

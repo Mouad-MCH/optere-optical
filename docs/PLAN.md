@@ -1,6 +1,6 @@
 # OPTÈRE: build plan
 
-Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Step 7: the booking form saves to a Google Sheet through a server action + Apps Script (docs/BOOKING.md), and falls back to WhatsApp when the Sheet isn't set up or fails. Step 6: the `npm run media` script is built; the site shows the Pexels placeholders until the AI files from PROMPTS.md are made. Step 8, batch 1: `/try-on` shows the 3D glasses on the face from the camera; batch 2 (photo, upload, links) is next.
+Status: **confirmed 2026-12-26, building**. Steps 1 (setup), 2 (3D glasses + hero images), 3 (loader + hero) and 4 (The Lab) are done. Step 5 (sections 3–9) is built: frames grid, try-on teaser, 4 steps, video reels, reviews, book / visit and footer. Step 7: the booking form saves to a Google Sheet through a server action + Apps Script (docs/BOOKING.md), and falls back to WhatsApp when the Sheet isn't set up or fails. Step 6: the `npm run media` script is built; the site shows the Pexels placeholders until the AI files from PROMPTS.md are made. Step 8: `/try-on` is built (camera or uploaded photo, 3D glasses on the face, photo to download or share, linked from the menu and the try-on teaser).
 Every decision below came from the grilling session (Q1–Q27).
 
 ## 1. What it is
@@ -79,7 +79,7 @@ Decided in the step-8 grill (2026-12-28):
 - An invisible squarish head hides the far arm; a One Euro filter keeps the glasses steady.
 - On cream-deep. Frames are picked by their picture (the front cut-outs in `public/front/`). Phone: the camera on top, the picker in a cream sheet under it. Desktop: 4:3 camera with the picker beside it. Mirrored like a mirror, photo included.
 - First frame: `?frame=` and `?colour=` from the link, otherwise Atlas · Silver. The picker shows name, shape and price.
-- Batch 2: photo (PNG with a small OPTÈRE logo and the frame's name; Download, and Share where the phone supports it), selfie upload (with a "no face found" message), the teaser button becoming "Try them on" → `/try-on?frame=…`, **Try on** in the menu, "Like it? Book a fitting" with Fitting picked, and a message with Upload + Book on phones that can't run it.
+- Built in batch 2: photo (PNG with a small OPTÈRE logo and the frame's name; Download, and Share where the phone supports it), selfie upload (with a "no face found" message), the teaser button becoming "Try them on" → `/try-on?frame=…`, **Try on** in the menu, "Like it? Book a fitting" with Fitting picked (`/?what=fitting#book`), and a message with Upload + Book on phones that can't run it (too slow: tracking over 250 ms a frame; no 3D at all: Book only).
 
 ## 6. Shop details (Q24)
 
@@ -102,5 +102,5 @@ Decided in the step-8 grill (2026-12-28):
 5. Sections 3–9 with placeholders: free stock photos and videos from Pexels (free license, no credit needed) in `public/placeholder/`, swapped out at step 6. Built in 3 batches with screenshots: frames + try-on · steps + reels + reviews · book + footer
 6. The `npm run media` script, then swap in the AI images and videos (see `PROMPTS.md`). Script done and tested on the placeholders; the AI files are still to be made
 7. Booking form + WhatsApp + map. Done: Google Sheet via Apps Script (no emails), half-hour slots in Casablanca time, honeypot + a per-visitor limit, a "booked" panel with an .ics file, WhatsApp as the fallback; the drawn map stays (no Google Maps embed)
-8. `/try-on`: batch 1 done (camera, face tracking, glasses on the face, picker); batch 2 = photo, upload, links from the home page
+8. `/try-on` ✓ (batch 1: camera, face tracking, glasses on the face, picker; batch 2: photo, upload, links, old phones)
 9. Speed check (Lighthouse on mobile), then deploy to Vercel + R2

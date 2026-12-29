@@ -81,6 +81,14 @@ export function Book() {
     input.max = addDays(shopNow(now).date, DAYS_AHEAD);
   });
 
+  // a link like /?what=fitting#book (from /try-on) opens the form with that choice picked
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("what")?.toLowerCase();
+    const option = f.whatOptions.find((o) => o.toLowerCase().replace(/\s+/g, "-") === want);
+    const radio = option && dateRef.current?.form?.querySelector<HTMLInputElement>(`input[name="what"][value="${option}"]`);
+    if (radio) radio.checked = true;
+  }, []);
+
   const done = state.status === "done" && state !== closed ? state.booking : null;
 
   // the panel swap changes the page height: re-measure the scroll triggers (before scrolling, so the
